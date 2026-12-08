@@ -15,11 +15,11 @@ export default function CookiePolicyPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F7F4] py-16 sm:py-24">
+      <main className="flex-1 bg-[#F7F7F3] pt-28 pb-16 sm:pt-32 sm:pb-24">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#173C43] hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#244A48] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Torna alla home</span>
@@ -28,30 +28,48 @@ export default function CookiePolicyPage() {
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 text-3xl font-semibold text-[#202729] outline-none sm:text-4xl"
+            className="mt-4 text-3xl font-medium text-[#202725] outline-none sm:text-4xl"
           >
             Cookie Policy
           </h1>
-          <p className="mt-2 text-sm text-[#202729]/65">
-            Informazioni sull&apos;utilizzo dei cookie su questo sito.
+          <p className="mt-2 text-sm text-[#69716D]">
+            Informativa coerente con gli strumenti attualmente presenti in
+            questa anteprima.
           </p>
 
-          <div className="mt-10 divide-y divide-[#E8ECEB] border-y border-[#E8ECEB] bg-white px-6 text-sm leading-relaxed text-[#202729]/85 sm:px-8">
+          <div className="mt-10 divide-y divide-[#D9DEDA] border-y border-[#D9DEDA] bg-white px-6 text-sm leading-relaxed text-[#69716D] sm:px-8">
             <section className="py-7">
-              <h2 className="text-lg font-semibold text-[#202729]">
-                1. Tipologia di cookie utilizzati
+              <h2 className="text-lg font-medium text-[#202725]">
+                1. Cookie e strumenti attivi
               </h2>
               <p className="mt-2">
-                Questo sito non utilizza cookie di profilazione, cookie
-                pubblicitari o strumenti di tracciamento di terze parti. Il link
-                alle indicazioni stradali apre Google Maps in una scheda esterna
-                solo su scelta dell&apos;utente.
+                Questa anteprima non utilizza cookie di profilazione, cookie
+                pubblicitari o sistemi di analytics di terze parti. Per
+                visualizzare la zona di Ferrara è integrata una mappa
+                OpenStreetMap; il link alle indicazioni stradali apre Google
+                Maps in una nuova scheda solo su azione esplicita dell&apos;utente.
               </p>
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-semibold text-[#202729]">
-                2. Gestione dei cookie dal browser
+              <h2 className="text-lg font-medium text-[#202725]">
+                2. Eventuali integrazioni future
+              </h2>
+              <p className="mt-2">
+                Qualora in fase di pubblicazione definitiva venissero introdotti
+                servizi che installano cookie non tecnici, questa pagina dovrà
+                essere aggiornata con l&apos;elenco dettagliato e affiancata da
+                un sistema di gestione del consenso conforme alla normativa:{" "}
+                <strong className="text-[#202725]">
+                  [DA CONFERMARE CON IL TITOLARE]
+                </strong>
+                .
+              </p>
+            </section>
+
+            <section className="py-7">
+              <h2 className="text-lg font-medium text-[#202725]">
+                3. Gestione dal browser
               </h2>
               <p className="mt-2">
                 L&apos;utente può gestire o disabilitare i cookie in qualsiasi

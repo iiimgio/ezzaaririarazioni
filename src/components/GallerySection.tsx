@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
-import { GALLERY_ITEMS, type GalleryItem } from "@/lib/business-data";
+import { GALLERY_PHOTOS, type GalleryPhoto } from "@/lib/business-data";
 import { Reveal } from "@/components/Reveal";
 
 export function GallerySection() {
-  const [activePhoto, setActivePhoto] = useState<GalleryItem | null>(null);
+  const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -45,88 +45,84 @@ export function GallerySection() {
     return () => dialog.removeEventListener("click", handleClick);
   }, []);
 
-  const [first, second, third, fourth, fifth] = GALLERY_ITEMS;
+  const [mainPhoto, secondaryTop, secondaryBottom] = GALLERY_PHOTOS;
 
   return (
-    <section
-      id="galleria"
-      className="border-t border-[#E8ECEB] bg-[#F7F7F4] py-20 sm:py-28"
-    >
+    <section id="galleria" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.16em] text-[#173C43] uppercase">
+              <p className="text-xs font-medium tracking-[0.18em] text-[#244A48] uppercase">
                 Galleria
               </p>
-              <h2 className="mt-3 text-3xl font-semibold text-[#202729] sm:text-4xl">
-                Ambiti di lavoro e installazioni.
+              <h2 className="mt-3 text-3xl font-medium text-[#202725] sm:text-4xl">
+                Ambienti e dettagli di installazione.
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#202729]/70 lg:col-span-5 lg:pl-6">
-              Dalla sostituzione di sanitari e box doccia fino agli impianti
-              idraulici, boiler e rifacimento completo del bagno.
+            <p className="text-sm leading-relaxed text-[#69716D] lg:col-span-5 lg:pl-6">
+              Struttura pronta per ospitare le fotografie reali degli interventi
+              di Ezzaari Riparazioni. In questa anteprima sono presenti immagini
+              illustrative di settore.
             </p>
           </div>
         </Reveal>
       </div>
 
+      {/* Wide Asymmetric Layout: 1 large primary + 2 differently proportioned secondary photos */}
       <div className="w-full px-3 sm:px-4">
         <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
-          <GalleryFigure
-            item={first}
+          <GalleryTile
+            photo={mainPhoto}
             onOpen={setActivePhoto}
-            className="aspect-[16/10] lg:col-span-7 lg:aspect-[16/10]"
+            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[620px]"
             sizes="(max-width: 1024px) 100vw, 58vw"
           />
-          <GalleryFigure
-            item={second}
-            onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:min-h-[380px]"
-            sizes="(max-width: 1024px) 100vw, 42vw"
-          />
 
-          <GalleryFigure
-            item={third}
-            onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-4"
-            sizes="(max-width: 1024px) 100vw, 33vw"
-          />
-          <GalleryFigure
-            item={fourth}
-            onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-4"
-            sizes="(max-width: 1024px) 100vw, 33vw"
-          />
-          <GalleryFigure
-            item={fifth}
-            onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-4"
-            sizes="(max-width: 1024px) 100vw, 33vw"
-          />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-5 lg:grid-cols-1">
+            <GalleryTile
+              photo={secondaryTop}
+              onOpen={setActivePhoto}
+              className="aspect-[16/10] lg:aspect-[16/11]"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+            />
+            <GalleryTile
+              photo={secondaryBottom}
+              onOpen={setActivePhoto}
+              className="aspect-[4/3] lg:aspect-[16/9]"
+              sizes="(max-width: 1024px) 100vw, 42vw"
+            />
+          </div>
         </div>
       </div>
 
-      <p className="mx-auto mt-6 max-w-6xl px-4 text-xs text-[#202729]/55 sm:px-6 lg:px-8">
-        Seleziona una fotografia per visualizzarla a schermo intero.
+      <p className="mx-auto mt-5 max-w-6xl px-4 text-xs text-[#69716D] sm:px-6 lg:px-8">
+        Seleziona un&apos;immagine per ingrandirla. Fotografie illustrative con
+        licenza aperta (CC0 / CC BY), non attribuite a cantieri del titolare.
       </p>
 
+      {/* Accessible Native Lightbox Dialog */}
       <dialog
         ref={dialogRef}
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="lightbox-title"
         onClose={() => setActivePhoto(null)}
-        className="m-auto w-[min(94vw,1080px)] bg-[#202729] p-0 text-white shadow-2xl"
+        className="m-auto w-[min(94vw,1100px)] bg-[#202725] p-0 text-white shadow-2xl"
       >
         {activePhoto && (
           <div className="flex flex-col">
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-              <h3
-                id="lightbox-title"
-                className="text-base font-semibold text-white"
-              >
-                {activePhoto.title}
-              </h3>
+              <div>
+                <h3
+                  id="lightbox-title"
+                  className="text-base font-medium text-white"
+                >
+                  {activePhoto.title}
+                </h3>
+                <p className="text-xs text-[#F7F7F3]/65">
+                  {activePhoto.license}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -147,7 +143,7 @@ export function GallerySection() {
               />
             </div>
 
-            <div className="px-5 py-4 text-sm text-[#F7F7F4]/85">
+            <div className="px-5 py-4 text-sm text-[#F7F7F3]/85">
               {activePhoto.caption}
             </div>
           </div>
@@ -157,43 +153,48 @@ export function GallerySection() {
   );
 }
 
-function GalleryFigure({
-  item,
+function GalleryTile({
+  photo,
   onOpen,
   className,
   sizes,
 }: {
-  item: GalleryItem;
-  onOpen: (item: GalleryItem) => void;
+  photo: GalleryPhoto;
+  onOpen: (photo: GalleryPhoto) => void;
   className: string;
   sizes: string;
 }) {
   return (
-    <figure className={`group relative overflow-hidden bg-[#E8ECEB] ${className}`}>
+    <figure className={`group relative overflow-hidden bg-[#D9DEDA] ${className}`}>
       <button
         type="button"
-        onClick={() => onOpen(item)}
-        aria-label={`Apri immagine: ${item.title}`}
+        onClick={() => onOpen(photo)}
+        aria-label={`Ingrandisci: ${photo.title}`}
         className="relative block h-full w-full text-left"
       >
         <Image
-          src={item.imageSrc}
-          alt={item.imageAlt}
+          src={photo.imageSrc}
+          alt={photo.imageAlt}
           fill
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#202729]/70 via-[#202729]/10 to-transparent opacity-85 transition-opacity group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-[#202725]/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100"
         />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
-          <p className="font-[family-name:var(--font-jakarta)] text-base font-semibold text-white sm:text-lg">
-            {item.title}
-          </p>
+          <div>
+            <p className="text-base font-medium text-white sm:text-lg">
+              {photo.title}
+            </p>
+            <p className="mt-0.5 text-[11px] text-[#F7F7F3]/75">
+              {photo.license}
+            </p>
+          </div>
           <span
             aria-hidden="true"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-white/15 text-white backdrop-blur-xs transition-colors group-hover:bg-[#173C43]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#244A48]"
           >
             <Maximize2 className="h-4 w-4" />
           </span>
