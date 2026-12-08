@@ -6,9 +6,8 @@ export interface ServiceCategory {
   extendedDescription: string;
   details: string[];
   note?: string;
-  imageSrc: string;
-  imageAlt: string;
-  imagePosition?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface GalleryPhoto {
@@ -43,9 +42,8 @@ export const BUSINESS = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
   { label: "Servizi", href: "/servizi" },
-  { label: "L'attività", href: "/attivita" },
+  { label: "Attività", href: "/attivita" },
   { label: "Contatti", href: "/contatti" },
 ] as const;
 
@@ -66,7 +64,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageSrc: "/images/gallery-heating.jpg",
     imageAlt:
       "Intervento tecnico di precisione su valvola di un impianto domestico (immagine illustrativa)",
-    imagePosition: "object-center",
   },
   {
     id: "disostruzione-scarichi",
@@ -75,16 +72,12 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortDescription:
       "Interventi su scarichi di lavandini, docce e sanitari per ripristinare il regolare deflusso.",
     extendedDescription:
-      "Rimozione di intasamenti e ostruzioni su scarichi di cucina, lavabi, piatti doccia e sanitari, con controllo dei sifoni e delle tubazioni di scarico.",
+      "Rimozione di intasamenti e ostruzioni su scarichi di cucina, lavabi, piatti doccia e sanitari, con controllo dei sifoni e delle tubazioni.",
     details: [
       "Disostruzione scarichi lavandini e cucina",
       "Interventi su scarichi doccia e sanitari",
       "Controllo e ripristino sifoni",
     ],
-    imageSrc: "/images/faucet-editorial.jpg",
-    imageAlt:
-      "Rubinetteria cromata e lavabo con flusso d'acqua regolare (immagine illustrativa)",
-    imagePosition: "object-center",
   },
   {
     id: "sanitari-rubinetteria",
@@ -102,14 +95,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageSrc: "/images/gallery-sanitari.jpg",
     imageAlt:
       "Miscelatore moderno in acciaio spazzolato su lavabo in ceramica bianca (immagine illustrativa)",
-    imagePosition: "object-center",
   },
   {
     id: "box-doccia",
     number: "04",
     title: "Box doccia",
     shortDescription:
-      "Installazione di box doccia, piatti doccia, colonne e accessori bagno.",
+      "Installazione di box doccia, piatti doccia e accessori con attenzione alla tenuta.",
     extendedDescription:
       "Montaggio di cabine e pareti doccia in vetro, piatti doccia e colonne doccia, curando allineamento, tenuta perimetrale e deflusso.",
     details: [
@@ -117,10 +109,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Installazione piatti e colonne doccia",
       "Sigillatura e controllo dello scarico",
     ],
-    imageSrc: "/images/service-shower-detail.jpg",
-    imageAlt:
-      "Colonna doccia cromata con soffione installata su parete piastrellata (immagine illustrativa)",
-    imagePosition: "object-center",
   },
   {
     id: "boiler-impianti",
@@ -136,17 +124,13 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Realizzazione di nuove linee idrauliche",
     ],
     note: "Eventuali interventi su condizionatori presenti nella versione precedente sono da confermare con il titolare.",
-    imageSrc: "/images/boiler-installation.jpg",
-    imageAlt:
-      "Installazione tecnica murale di scaldabagno con collegamenti idraulici (immagine illustrativa)",
-    imagePosition: "object-center",
   },
   {
     id: "ristrutturazione-bagno",
     number: "06",
     title: "Ristrutturazione bagno",
     shortDescription:
-      "Lavori di rifacimento del bagno e interventi completi sugli impianti idraulici.",
+      "Lavori di rifacimento completo del bagno e interventi sugli impianti idraulici.",
     extendedDescription:
       "Rifacimento dell'ambiente bagno con predisposizione delle nuove linee idrauliche, scarichi, installazione sanitari, rubinetteria e box doccia.",
     details: [
@@ -157,7 +141,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     imageSrc: "/images/gallery-shower.jpg",
     imageAlt:
       "Bagno contemporaneo ristrutturato con lavabo d'appoggio, rubinetteria a parete e WC (immagine illustrativa)",
-    imagePosition: "object-center",
   },
 ];
 
@@ -166,51 +149,51 @@ export const PROCESS_STEPS = [
     number: "01",
     title: "Contatta Abdellatif",
     description:
-      "Chiama il 327 090 6000 oppure compila la richiesta nella pagina contatti per parlare direttamente con chi segue l'intervento.",
+      "Chiama il 327 090 6000 per parlare direttamente con chi esegue l'intervento.",
   },
   {
     number: "02",
-    title: "Descrivi il problema o il lavoro",
+    title: "Descrivi l'intervento",
     description:
-      "Indica brevemente di che guasto o installazione si tratta e in quale zona di Ferrara o dintorni si trova l'abitazione.",
+      "Spiega brevemente il guasto o il lavoro previsto e la zona di Ferrara o dintorni.",
   },
   {
     number: "03",
     title: "Richiedi informazioni e preventivo",
     description:
-      "Valuta insieme al professionista la soluzione tecnica e richiedi un preventivo chiaro prima di confermare il lavoro.",
+      "Valuta insieme al professionista i dettagli e richiedi un preventivo prima di procedere.",
   },
 ] as const;
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: "ambiente-bagno-doccia",
-    title: "Bagno contemporaneo e box doccia",
+    id: "bagno-pietra-rubinetteria",
+    title: "Bagno contemporaneo e rubinetteria",
     caption:
-      "Ambiente bagno luminoso con cabina doccia in vetro e sanitari coordinati.",
-    imageSrc: "/images/gallery-bathroom.webp",
+      "Ambiente bagno in pietra con miscelatore cromato, lavabo in ceramica e zona doccia.",
+    imageSrc: "/images/editorial-bathroom-design.jpg",
     imageAlt:
-      "Bagno moderno con box doccia in vetro e vasca freestanding (foto illustrativa di settore)",
-    license: "Immagine illustrativa di settore (CC0)",
-  },
-  {
-    id: "colonna-doccia",
-    title: "Dettaglio colonna doccia",
-    caption:
-      "Installazione di colonna doccia cromata con soffione e doccetta su rivestimento ceramico.",
-    imageSrc: "/images/service-shower-detail.jpg",
-    imageAlt:
-      "Colonna doccia cromata con soffione su parete piastrellata (foto illustrativa di settore)",
+      "Bagno moderno in pietra con rubinetto cromato e lavabo in ceramica bianca (foto illustrativa di settore)",
     license: "Immagine illustrativa di settore (CC BY)",
   },
   {
-    id: "impianto-boiler",
-    title: "Collegamenti boiler e linee",
+    id: "sanitari-miscelatore",
+    title: "Dettaglio sanitari e miscelatore",
     caption:
-      "Installazione murale con raccordi flessibili e valvole di intercettazione.",
-    imageSrc: "/images/boiler-installation.jpg",
+      "Installazione di rubinetteria in acciaio spazzolato su lavabo in ceramica.",
+    imageSrc: "/images/gallery-sanitari.jpg",
     imageAlt:
-      "Scaldabagno murale con serpentina in rame e flessibili di collegamento (foto illustrativa di settore)",
+      "Miscelatore moderno in acciaio spazzolato con acqua corrente su lavabo bianco (foto illustrativa di settore)",
+    license: "Immagine illustrativa di settore (CC0)",
+  },
+  {
+    id: "ristrutturazione-spazio-bagno",
+    title: "Rifacimento bagno completo",
+    caption:
+      "Composizione bagno con rubinetteria a parete, lavabo da appoggio e sanitari.",
+    imageSrc: "/images/gallery-shower.jpg",
+    imageAlt:
+      "Bagno ristrutturato con lavabo rettangolare, rubinetteria a parete e sanitari (foto illustrativa di settore)",
     license: "Immagine illustrativa di settore (CC BY)",
   },
 ];

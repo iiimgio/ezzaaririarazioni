@@ -10,52 +10,53 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[78svh] w-full items-end overflow-hidden bg-[#202725] sm:min-h-[82svh] lg:max-h-[840px]"
+      className="relative flex min-h-[72svh] w-full items-end overflow-hidden bg-[#202725] sm:min-h-[78svh] lg:max-h-[780px]"
     >
-      {/* Clean bright full-width architectural photograph */}
+      {/* Clean, bright full-width architectural photograph */}
       <Image
         src="/images/gallery-bathroom.webp"
-        alt="Ambiente bagno moderno con box doccia in vetro e sanitari (immagine illustrativa)"
+        alt="Ambiente bagno moderno luminoso con box doccia in vetro e sanitari (foto illustrativa)"
         fill
         priority
         sizes="100vw"
         className="object-cover object-center"
       />
 
-      {/* Light bottom scrim only for clean readability */}
+      {/* Light, restrained bottom scrim preserving natural brightness */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#202725]/80 via-[#202725]/35 to-[#202725]/10"
+        className="absolute inset-0 bg-gradient-to-t from-[#202725]/72 via-[#202725]/24 to-transparent"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
+      {/* Contained, minimal typographic block with generous breathing room */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-36 pb-12 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
+          className="max-w-lg"
         >
-          <p className="text-xs font-medium tracking-[0.16em] text-[#F7F7F3]/85 uppercase">
-            {BUSINESS.areaServed} · Idraulica
+          <p className="text-[11px] font-medium tracking-[0.2em] text-[#F7F7F3]/85 uppercase">
+            Ferrara · Riparazioni idrauliche
           </p>
 
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 font-[family-name:var(--font-inter)] text-4xl font-semibold tracking-tight text-white outline-none sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
+            className="mt-3 text-3xl font-medium tracking-tight text-white outline-none sm:text-4xl lg:text-[3.1rem] lg:leading-[1.1]"
           >
-            Interventi idraulici a Ferrara.
+            Interventi idraulici, senza complicazioni.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F7F7F3]/90 sm:text-lg">
-            Riparazioni, installazioni e lavori per il bagno. Contatta
-            direttamente {BUSINESS.name} per informazioni e preventivi.
+          <p className="mt-4 text-sm leading-relaxed text-[#F7F7F3]/90 sm:text-base">
+            Riparazioni e installazioni per la casa. Contatta direttamente{" "}
+            {BUSINESS.professional}.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={BUSINESS.phoneHref}
-              className="inline-flex min-h-13 items-center justify-center gap-2.5 bg-[#244A48] px-7 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#1B3937]"
+              className="inline-flex min-h-12 items-center justify-center gap-2.5 bg-[#244A48] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Chiama ora · {BUSINESS.phoneDisplay}</span>
@@ -63,10 +64,10 @@ export function Hero() {
 
             <Link
               href="#servizi"
-              className="inline-flex min-h-13 items-center justify-center gap-2 border border-white/40 bg-white/10 px-7 py-3.5 text-base font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+              className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/45 bg-[#202725]/25 px-6 py-3 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/15"
             >
               <span>Scopri i servizi</span>
-              <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </motion.div>

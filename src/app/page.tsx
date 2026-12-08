@@ -1,5 +1,4 @@
 import { AboutSection } from "@/components/AboutSection";
-import { ContactSection } from "@/components/ContactSection";
 import { FinalCtaBand } from "@/components/FinalCtaBand";
 import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";
@@ -24,7 +23,6 @@ export default function HomePage() {
         <ProcessSection />
         <GallerySection />
         <FinalCtaBand />
-        <ContactSection />
       </main>
       <Footer />
       <MobileCallBar />

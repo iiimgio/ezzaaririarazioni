@@ -23,21 +23,21 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#D9DEDA] bg-[#F7F7F3]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
           className="flex flex-col leading-none"
         >
-          <span className="font-[family-name:var(--font-fraunces)] text-xl font-medium tracking-[0.12em] text-[#202725] sm:text-[22px]">
+          <span className="font-[family-name:var(--font-fraunces)] text-lg font-medium tracking-[0.14em] text-[#202725] sm:text-xl">
             {BUSINESS.brandMain}
           </span>
-          <span className="mt-1 text-[9px] font-medium tracking-[0.22em] text-[#69716D] uppercase sm:text-[10px]">
+          <span className="mt-1 text-[9px] font-medium tracking-[0.22em] text-[#69716D] uppercase">
             {BUSINESS.brandSub}
           </span>
         </Link>
 
-        <nav aria-label="Principale" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principale" className="hidden items-center gap-9 md:flex">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -48,7 +48,7 @@ export function Header() {
                 className={`text-sm font-medium transition-colors ${
                   active
                     ? "text-[#244A48] underline decoration-[#244A48] underline-offset-8"
-                    : "text-[#202725]/75 hover:text-[#244A48]"
+                    : "text-[#202725]/70 hover:text-[#244A48]"
                 }`}
               >
                 {item.label}
@@ -60,17 +60,17 @@ export function Header() {
         <div className="flex items-center gap-3 sm:gap-5">
           <a
             href={BUSINESS.phoneHref}
-            className="hidden text-sm font-medium tracking-tight text-[#202725] transition-colors hover:text-[#244A48] lg:inline"
+            className="hidden text-sm font-medium tracking-tight text-[#202725]/85 transition-colors hover:text-[#244A48] lg:inline"
           >
             {BUSINESS.phoneDisplay}
           </a>
 
           <a
             href={BUSINESS.phoneHref}
-            className="inline-flex min-h-10 items-center gap-2 bg-[#244A48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
+            className="inline-flex min-h-9 items-center gap-2 bg-[#244A48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Chiama ora</span>
+            <span>Chiama</span>
           </a>
 
           <button
@@ -99,6 +99,13 @@ export function Header() {
             aria-label="Menu mobile"
             className="flex flex-col divide-y divide-[#D9DEDA]"
           >
+            <Link
+              href="/"
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-12 items-center text-base font-medium text-[#202725] transition-colors hover:text-[#244A48]"
+            >
+              Home
+            </Link>
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
@@ -128,9 +135,6 @@ export function Header() {
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>Chiama {BUSINESS.phoneDisplay}</span>
             </a>
-            <p className="mt-3 text-center text-xs text-[#69716D]">
-              {BUSINESS.fullAddress} · {BUSINESS.areaServed}
-            </p>
           </div>
         </div>
       )}

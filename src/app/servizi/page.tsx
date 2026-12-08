@@ -20,26 +20,25 @@ export default function ServiziPage() {
     <>
       <Header />
       <main className="flex-1">
-        {/* Page Header */}
+        {/* Clean Editorial Page Header */}
         <section className="border-b border-[#D9DEDA] bg-[#F7F7F3] py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#244A48] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.2em] text-[#244A48] uppercase">
               Servizi · {BUSINESS.areaServed}
             </p>
             <h1
               id="contenuto-principale"
               tabIndex={-1}
-              className="mt-4 max-w-3xl text-4xl font-medium text-[#202725] outline-none sm:text-5xl lg:leading-[1.08]"
+              className="mt-4 max-w-2xl text-3xl font-medium text-[#202725] outline-none sm:text-5xl lg:leading-[1.08]"
             >
               Interventi idraulici per impianti e ambienti bagno.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#69716D] sm:text-lg">
-              Sei categorie principali di lavoro domestico a {BUSINESS.areaServed}
-              . Ogni intervento viene valutato direttamente con{" "}
-              {BUSINESS.professional} in base al problema o al progetto.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#69716D]">
+              Sei categorie principali di intervento domestico a{" "}
+              {BUSINESS.areaServed}, valutate direttamente con{" "}
+              {BUSINESS.professional}.
             </p>
 
-            {/* Quick Anchor Index */}
             <nav
               aria-label="Indice servizi"
               className="mt-10 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-[#D9DEDA] pt-6 text-sm"
@@ -60,52 +59,35 @@ export default function ServiziPage() {
           </div>
         </section>
 
-        {/* Detailed Full-Width Alternating Service Sections */}
-        <section className="bg-white">
-          <div className="divide-y divide-[#D9DEDA]">
-            {SERVICE_CATEGORIES.map((service, index) => {
-              const reversed = index % 2 === 1;
-              return (
-                <article
-                  key={service.id}
-                  id={service.id}
-                  className="grid w-full grid-cols-1 lg:grid-cols-2"
-                >
-                  <div
-                    className={`relative min-h-[320px] w-full bg-[#D9DEDA] sm:min-h-[420px] lg:min-h-[540px] ${
-                      reversed ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <Image
-                      src={service.imageSrc}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-
-                  <div
-                    className={`flex flex-col justify-center px-5 py-14 sm:px-10 sm:py-20 lg:px-16 xl:px-20 ${
-                      reversed
-                        ? "bg-[#F7F7F3] lg:order-1"
-                        : "bg-white lg:order-2"
-                    }`}
-                  >
-                    <Reveal>
+        {/* Contained Editorial Service Sections with Selective Photography */}
+        <section className="bg-white py-12 sm:py-20">
+          <div className="mx-auto max-w-6xl divide-y divide-[#D9DEDA] px-4 sm:px-6 lg:px-8">
+            {SERVICE_CATEGORIES.map((service) => (
+              <article
+                key={service.id}
+                id={service.id}
+                className="py-14 first:pt-4 last:pb-4 sm:py-18"
+              >
+                <Reveal>
+                  <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+                    <div
+                      className={
+                        service.imageSrc ? "lg:col-span-6" : "lg:col-span-8"
+                      }
+                    >
                       <span className="text-xs font-medium tracking-[0.2em] text-[#244A48]">
                         {service.number}
                       </span>
 
-                      <h2 className="mt-3 text-3xl font-medium text-[#202725] sm:text-4xl">
+                      <h2 className="mt-3 text-2xl font-medium text-[#202725] sm:text-3xl">
                         {service.title}
                       </h2>
 
-                      <p className="mt-4 max-w-lg text-base leading-relaxed text-[#69716D]">
+                      <p className="mt-4 max-w-xl text-base leading-relaxed text-[#69716D]">
                         {service.extendedDescription}
                       </p>
 
-                      <ul className="mt-6 space-y-2.5 border-t border-[#D9DEDA] pt-6 text-sm text-[#202725]">
+                      <ul className="mt-6 space-y-2.5 border-t border-[#D9DEDA] pt-5 text-sm text-[#202725]">
                         {service.details.map((detail) => (
                           <li key={detail} className="flex items-start gap-2.5">
                             <Check
@@ -118,33 +100,47 @@ export default function ServiziPage() {
                       </ul>
 
                       {service.note && (
-                        <p className="mt-5 text-xs leading-relaxed text-[#69716D]">
+                        <p className="mt-4 text-xs leading-relaxed text-[#69716D]">
                           Nota: {service.note}
                         </p>
                       )}
 
-                      <div className="mt-8 flex flex-wrap items-center gap-5">
+                      <div className="mt-7 flex flex-wrap items-center gap-6">
                         <a
                           href={BUSINESS.phoneHref}
-                          className="inline-flex min-h-12 items-center gap-2 bg-[#244A48] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
+                          className="inline-flex min-h-11 items-center gap-2 bg-[#244A48] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
                         >
-                          <Phone className="h-4 w-4" aria-hidden="true" />
+                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Chiama {BUSINESS.phoneDisplay}</span>
                         </a>
 
                         <Link
                           href="/contatti"
-                          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#202725] underline decoration-[#D9DEDA] underline-offset-4 hover:text-[#244A48] hover:decoration-[#244A48]"
+                          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-[#202725] underline decoration-[#D9DEDA] underline-offset-4 hover:text-[#244A48]"
                         >
                           <span>Richiedi informazioni</span>
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
                       </div>
-                    </Reveal>
+                    </div>
+
+                    {service.imageSrc && service.imageAlt && (
+                      <div className="lg:col-span-6">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F7F3]">
+                          <Image
+                            src={service.imageSrc}
+                            alt={service.imageAlt}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 48vw"
+                            className="object-cover"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </article>
-              );
-            })}
+                </Reveal>
+              </article>
+            ))}
           </div>
         </section>
 

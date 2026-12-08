@@ -48,58 +48,56 @@ export function GallerySection() {
   const [mainPhoto, secondaryTop, secondaryBottom] = GALLERY_PHOTOS;
 
   return (
-    <section id="galleria" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+    <section id="galleria" className="bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+          <div className="grid grid-cols-1 gap-4 pb-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium tracking-[0.18em] text-[#244A48] uppercase">
-                Galleria
+              <p className="text-[11px] font-medium tracking-[0.2em] text-[#244A48] uppercase">
+                Galleria selettiva
               </p>
               <h2 className="mt-3 text-3xl font-medium text-[#202725] sm:text-4xl">
-                Ambienti e dettagli di installazione.
+                Ambienti e dettagli.
               </h2>
             </div>
             <p className="text-sm leading-relaxed text-[#69716D] lg:col-span-5 lg:pl-6">
-              Struttura pronta per ospitare le fotografie reali degli interventi
-              di Ezzaari Riparazioni. In questa anteprima sono presenti immagini
-              illustrative di settore.
+              Selezione di immagini illustrative di settore, pronta per essere
+              sostituita con le fotografie reali dei lavori di Ezzaari
+              Riparazioni.
             </p>
           </div>
         </Reveal>
-      </div>
 
-      {/* Wide Asymmetric Layout: 1 large primary + 2 differently proportioned secondary photos */}
-      <div className="w-full px-3 sm:px-4">
-        <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+        {/* Contained Editorial Asymmetric Grid (NOT edge-to-edge full-width) */}
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           <GalleryTile
             photo={mainPhoto}
             onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[620px]"
-            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[540px]"
+            sizes="(max-width: 1024px) 100vw, 56vw"
           />
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-5 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:col-span-5 lg:grid-cols-1">
             <GalleryTile
               photo={secondaryTop}
               onOpen={setActivePhoto}
-              className="aspect-[16/10] lg:aspect-[16/11]"
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="aspect-[4/3] lg:aspect-[16/11]"
+              sizes="(max-width: 1024px) 100vw, 38vw"
             />
             <GalleryTile
               photo={secondaryBottom}
               onOpen={setActivePhoto}
-              className="aspect-[4/3] lg:aspect-[16/9]"
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="aspect-[4/3] lg:aspect-[16/10]"
+              sizes="(max-width: 1024px) 100vw, 38vw"
             />
           </div>
         </div>
-      </div>
 
-      <p className="mx-auto mt-5 max-w-6xl px-4 text-xs text-[#69716D] sm:px-6 lg:px-8">
-        Seleziona un&apos;immagine per ingrandirla. Fotografie illustrative con
-        licenza aperta (CC0 / CC BY), non attribuite a cantieri del titolare.
-      </p>
+        <p className="mt-5 text-xs text-[#69716D]">
+          Seleziona un&apos;immagine per ingrandirla. Fotografie di repertorio
+          con licenza aperta (CC0 / CC BY), non attribuite al titolare.
+        </p>
+      </div>
 
       {/* Accessible Native Lightbox Dialog */}
       <dialog
@@ -107,7 +105,7 @@ export function GallerySection() {
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="lightbox-title"
         onClose={() => setActivePhoto(null)}
-        className="m-auto w-[min(94vw,1100px)] bg-[#202725] p-0 text-white shadow-2xl"
+        className="m-auto w-[min(94vw,1060px)] bg-[#202725] p-0 text-white shadow-2xl"
       >
         {activePhoto && (
           <div className="flex flex-col">
@@ -181,11 +179,11 @@ function GalleryTile({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#202725]/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-[#202725]/65 via-transparent to-transparent opacity-75 transition-opacity group-hover:opacity-100"
         />
-        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
           <div>
-            <p className="text-base font-medium text-white sm:text-lg">
+            <p className="text-sm font-medium text-white sm:text-base">
               {photo.title}
             </p>
             <p className="mt-0.5 text-[11px] text-[#F7F7F3]/75">
@@ -194,9 +192,9 @@ function GalleryTile({
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#244A48]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#244A48]"
           >
-            <Maximize2 className="h-4 w-4" />
+            <Maximize2 className="h-3.5 w-3.5" />
           </span>
         </figcaption>
       </button>
