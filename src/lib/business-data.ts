@@ -1,16 +1,12 @@
 export interface ServiceItem {
   id: string;
-  index: string;
   title: string;
-  summary: string;
-  scope: string[];
-  icon: "droplets" | "waves" | "bath" | "panel" | "flame" | "hammer";
+  description: string;
 }
 
 export interface GalleryItem {
   id: string;
   title: string;
-  category: string;
   caption: string;
   imageSrc: string;
   imageAlt: string;
@@ -33,7 +29,6 @@ export const BUSINESS = {
   emailHref: "mailto:aezzaari90@gmail.com",
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Via+dell%27Indipendenza+37,+Ferrara",
-  existingPageUrl: "https://sites.google.com/view/ezzaaririparazioni/home-page",
 } as const;
 
 export const PUBLISHED_SERVICES_LIST = [
@@ -48,145 +43,104 @@ export const PUBLISHED_SERVICES_LIST = [
   "Ristrutturazione completa del bagno",
 ] as const;
 
-export const SERVICES: ServiceItem[] = [
+export const REPAIR_AND_SYSTEM_SERVICES: ServiceItem[] = [
   {
     id: "ricerca-perdite",
-    index: "01",
     title: "Ricerca perdite",
-    summary:
-      "Individuazione e riparazione di perdite d'acqua su tubazioni, raccordi, rubinetteria e impianti domestici.",
-    scope: ["Perdite su tubazioni e giunti", "Controllo linee acqua e scarichi"],
-    icon: "droplets",
+    description:
+      "Individuazione e riparazione di perdite d'acqua su tubazioni, giunti, rubinetteria e scarichi domestici.",
   },
   {
     id: "disostruzione-intasamenti",
-    index: "02",
     title: "Disostruzione e rimozione intasamenti",
-    summary:
-      "Interventi mirati per liberare scarichi ostruiti di lavandini, docce, sanitari e linee di deflusso domestiche.",
-    scope: ["Scarichi cucina e bagno", "Rimozione ostruzioni e ripristino deflusso"],
-    icon: "waves",
+    description:
+      "Interventi per liberare scarichi ostruiti di lavandini, docce, sanitari e linee di deflusso.",
   },
   {
-    id: "montaggio-sanitari",
-    index: "03",
-    title: "Montaggio sanitari",
-    summary:
-      "Installazione, sostituzione e collegamento di lavabi, WC, bidet e rubinetteria con posa ordinata e verifica tenuta.",
-    scope: ["Posa e sostituzione sanitari", "Collegamento rubinetteria e sifoni"],
-    icon: "bath",
-  },
-  {
-    id: "installazione-box-doccia",
-    index: "04",
-    title: "Installazione box doccia",
-    summary:
-      "Montaggio di box doccia, piatti doccia e accessori con particolare cura per allineamento, tenuta e sigillatura.",
-    scope: ["Montaggio cabine e pareti doccia", "Sigillatura e controllo scarico"],
-    icon: "panel",
-  },
-  {
-    id: "boiler-condizionatori-impianti",
-    index: "05",
-    title: "Boiler, condizionatori e impianti",
-    summary:
-      "Installazione e gestione di boiler, condizionatori, impianti idraulici e realizzazione di nuove linee idrauliche.",
-    scope: ["Boiler e condizionatori", "Impianti idraulici e nuove linee"],
-    icon: "flame",
-  },
-  {
-    id: "ristrutturazione-bagno",
-    index: "06",
-    title: "Ristrutturazione bagno",
-    summary:
-      "Rifacimento completo del bagno: adeguamento dell'impianto idraulico, nuove linee, posa sanitari e box doccia.",
-    scope: ["Impianto idraulico completo", "Posa sanitari, rubinetti e box doccia"],
-    icon: "hammer",
+    id: "boiler-impianti",
+    title: "Boiler e impianti",
+    description:
+      "Installazione e gestione di boiler, condizionatori, impianti idraulici e nuove linee idrauliche.",
   },
 ];
 
-export const WHY_CONTACT_POINTS = [
+export const BATHROOM_SERVICES: ServiceItem[] = [
   {
-    step: "01",
-    title: "Descrivi chiaramente il problema",
+    id: "montaggio-sanitari",
+    title: "Montaggio sanitari",
     description:
-      "Indicare fin da subito il tipo di guasto o il lavoro da svolgere permette di inquadrare correttamente la situazione e valutare l'intervento necessario.",
+      "Posa, sostituzione e collegamento di lavabi, WC, bidet e rubinetteria con controllo della tenuta.",
   },
   {
-    step: "02",
-    title: "Contatto diretto con il professionista",
+    id: "installazione-box-doccia",
+    title: "Installazione box doccia",
     description:
-      "Chiamando o scrivendo entri in contatto direttamente con Abdellatif Ezzaari, senza centralini o passaggi intermedi.",
+      "Montaggio di box doccia, pareti in vetro e piatti doccia con attenzione a sigillature e scarico.",
   },
   {
-    step: "03",
-    title: "Informazioni e preventivi chiari",
+    id: "ristrutturazione-bagno",
+    title: "Ristrutturazione bagno",
     description:
-      "Puoi richiedere informazioni sui lavori idraulici disponibili a Ferrara e dintorni e concordare un preventivo prima di procedere.",
+      "Rifacimento completo del bagno: adeguamento dell'impianto idraulico, nuove linee, posa sanitari e box doccia.",
   },
-] as const;
+];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: "riparazioni-idrauliche",
-    title: "Riparazioni idrauliche",
-    category: "Immagine illustrativa",
+    id: "bagno-box-doccia",
+    title: "Box doccia e ambiente bagno",
     caption:
-      "Interventi su raccordi, tubazioni e giunzioni per il ripristino della tenuta idraulica.",
-    imageSrc: "/images/gallery-repair.jpg",
+      "Ambiente bagno contemporaneo con cabina doccia in vetro e sanitari coordinati.",
+    imageSrc: "/images/gallery-bathroom.webp",
     imageAlt:
-      "Chiavi giratubi e tagliatubi su una tubazione metallica durante un intervento idraulico (foto illustrativa del settore)",
-    licenseNote: "Foto illustrativa del settore (CC BY)",
+      "Bagno moderno luminoso con box doccia in vetro e vasca freestanding (immagine illustrativa del settore)",
+    licenseNote: "Immagine illustrativa di settore (CC0)",
   },
   {
-    id: "installazioni-impianti",
-    title: "Installazioni e impianti",
-    category: "Immagine illustrativa",
+    id: "boiler-collegamenti",
+    title: "Boiler e collegamenti idraulici",
     caption:
-      "Manutenzione, regolazione e predisposizione di impianti idraulici, boiler e nuove linee.",
-    imageSrc: "/images/gallery-heating.jpg",
+      "Installazione a parete con collegamenti idraulici, raccordi flessibili e valvola di intercettazione.",
+    imageSrc: "/images/boiler-installation.jpg",
     imageAlt:
-      "Dettaglio delle mani di un tecnico che utilizza una chiave in ottone su un impianto termoidraulico (foto illustrativa del settore)",
-    licenseNote: "Foto illustrativa del settore (CC BY)",
+      "Scaldabagno murale aperto con serpentina in rame e flessibili di collegamento (immagine illustrativa del settore)",
+    licenseNote: "Immagine illustrativa di settore (CC BY)",
   },
   {
     id: "sanitari-rubinetteria",
     title: "Sanitari e rubinetteria",
-    category: "Immagine illustrativa",
     caption:
-      "Montaggio e collegamento di lavabi, sanitari e miscelatori con verifica del deflusso.",
+      "Montaggio di miscelatori e lavabi in ceramica con verifica di pressione e deflusso.",
     imageSrc: "/images/gallery-sanitari.jpg",
     imageAlt:
-      "Miscelatore moderno in acciaio spazzolato su lavabo in ceramica bianca (foto illustrativa del settore)",
-    licenseNote: "Foto illustrativa del settore (CC0)",
+      "Miscelatore in acciaio spazzolato con acqua corrente su lavabo bianco (immagine illustrativa del settore)",
+    licenseNote: "Immagine illustrativa di settore (CC0)",
   },
   {
-    id: "box-doccia",
-    title: "Box doccia",
-    category: "Immagine illustrativa",
+    id: "manutenzione-impianti",
+    title: "Controllo impianti",
     caption:
-      "Installazione di box doccia in vetro e sanitari per un bagno funzionale e ordinato.",
-    imageSrc: "/images/gallery-bathroom.webp",
+      "Interventi di regolazione e manutenzione su valvole e componenti termoidraulici.",
+    imageSrc: "/images/gallery-heating.jpg",
     imageAlt:
-      "Bagno moderno con box doccia in vetro e vasca freestanding (foto illustrativa del settore)",
-    licenseNote: "Foto illustrativa del settore (CC0)",
+      "Mani di un tecnico durante la regolazione di una valvola su un radiatore bianco (immagine illustrativa del settore)",
+    licenseNote: "Immagine illustrativa di settore (CC BY)",
   },
   {
-    id: "lavori-in-bagno",
-    title: "Lavori in bagno",
-    category: "Immagine illustrativa",
+    id: "ristrutturazione-bagno",
+    title: "Ristrutturazione bagno",
     caption:
-      "Rifacimento completo degli spazi bagno con posa sanitari, rubinetteria e linee idrauliche.",
+      "Rifacimento completo con rubinetteria a parete, lavabo d'appoggio e posa sanitari.",
     imageSrc: "/images/gallery-shower.jpg",
     imageAlt:
-      "Interno di bagno ristrutturato con lavabo da appoggio, rubinetteria a parete e sanitari (foto illustrativa del settore)",
-    licenseNote: "Foto illustrativa del settore (CC BY)",
+      "Bagno ristrutturato con lavabo rettangolare, rubinetto a parete e WC (immagine illustrativa del settore)",
+    licenseNote: "Immagine illustrativa di settore (CC BY)",
   },
 ];
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/#home" },
   { label: "Servizi", href: "/#servizi" },
   { label: "Chi siamo", href: "/#chi-siamo" },
+  { label: "Galleria", href: "/#galleria" },
   { label: "Contatti", href: "/#contatti" },
 ] as const;

@@ -6,7 +6,6 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { MobileCallBar } from "@/components/MobileCallBar";
 import { ServicesSection } from "@/components/ServicesSection";
-import { WhyContactSection } from "@/components/WhyContactSection";
 
 export default function HomePage() {
   return (
@@ -16,7 +15,6 @@ export default function HomePage() {
         <Hero />
         <ServicesSection />
         <AboutSection />
-        <WhyContactSection />
         <GallerySection />
         <ContactSection />
       </main>

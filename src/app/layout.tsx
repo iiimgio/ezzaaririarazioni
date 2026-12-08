@@ -7,47 +7,37 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#14283A",
+  themeColor: "#173C43",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "Ezzaari Riparazioni | Idraulico a Ferrara e dintorni",
+    default: "Ezzaari Riparazioni | Interventi idraulici a Ferrara",
     template: "%s | Ezzaari Riparazioni — Ferrara",
   },
   description:
-    "Interventi idraulici a Ferrara e dintorni: ricerca perdite, disostruzione intasamenti, montaggio sanitari e box doccia, boiler, condizionatori, impianti e ristrutturazione bagno. Chiama 327 090 6000.",
-  keywords: [
-    "idraulico Ferrara",
-    "Ezzaari Riparazioni",
-    "ricerca perdite Ferrara",
-    "rimozione intasamenti Ferrara",
-    "montaggio sanitari Ferrara",
-    "box doccia Ferrara",
-    "ristrutturazione bagno Ferrara",
-    "boiler Ferrara",
-    "impianti idraulici Ferrara",
-  ],
+    "Interventi idraulici a Ferrara e dintorni: ricerca perdite, rimozione intasamenti, montaggio sanitari, box doccia, boiler, condizionatori, impianti e ristrutturazione bagno. Tel. 327 090 6000.",
   openGraph: {
     type: "website",
     locale: "it_IT",
     siteName: BUSINESS.name,
-    title: "Ezzaari Riparazioni | Interventi idraulici a Ferrara e dintorni",
+    title: "Ezzaari Riparazioni | Interventi idraulici a Ferrara",
     description:
-      "Riparazioni idrauliche, ricerca perdite, sanitari, box doccia, boiler e ristrutturazione bagno a Ferrara e dintorni. Contatto diretto: 327 090 6000.",
+      "Riparazioni, installazioni e lavori per il bagno a Ferrara e dintorni. Contatta direttamente Ezzaari Riparazioni: 327 090 6000.",
   },
   robots: {
     index: false,
@@ -84,10 +74,10 @@ export default function RootLayout({
       lang="it"
       className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F7F7F4] text-[#252D33]">
+      <body className="min-h-full flex flex-col bg-[#F7F7F4] text-[#202729]">
         <a
           href="#contenuto-principale"
-          className="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-[#14283A] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+          className="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#173C43] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"
         >
           Vai al contenuto principale
         </a>

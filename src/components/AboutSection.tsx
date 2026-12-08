@@ -1,117 +1,64 @@
-import { Camera, MapPin, Phone, UserCheck } from "lucide-react";
+import Image from "next/image";
 import { BUSINESS } from "@/lib/business-data";
 import { Reveal } from "@/components/Reveal";
 
 export function AboutSection() {
   return (
-    <section
-      id="chi-siamo"
-      className="border-y border-[#E8ECEF] bg-white py-18 sm:py-24"
-    >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-        {/* Authentic Owner Photo Placeholder */}
-        <Reveal className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-2xl border-2 border-dashed border-[#31536B]/35 bg-[#F7F7F4] p-8 sm:p-10">
-            <div className="flex aspect-[4/5] flex-col items-center justify-center text-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#14283A] text-[#F7F7F4] shadow-sm">
-                <Camera className="h-7 w-7 text-[#D87942]" aria-hidden="true" />
-              </span>
-
-              <p className="mt-5 text-xs font-bold tracking-[0.14em] text-[#31536B] uppercase">
-                Spazio fotografico predisposto
-              </p>
-
-              <h3 className="mt-2 text-lg font-bold text-[#14283A]">
-                Fotografia autentica del titolare
-              </h3>
-
-              <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#252D33]/75">
-                Area riservata a un ritratto reale di {BUSINESS.professional} o
-                a uno scatto autentico sul lavoro, da inserire solo con
-                materiale fornito e approvato dal titolare.
-              </p>
-
-              <div className="mt-6 rounded-lg border border-[#E8ECEF] bg-white px-4 py-2 text-xs font-medium text-[#31536B]">
-                Nessuna foto stock o ritratto simulato utilizzato
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Simple, Human Presentation Using Only Verified Facts */}
-        <Reveal delay={0.08} className="lg:col-span-7">
-          <p className="text-xs font-bold tracking-[0.14em] text-[#D87942] uppercase">
-            Chi siamo
+    <section id="chi-siamo" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
+        <Reveal className="lg:col-span-6">
+          <p className="text-xs font-medium tracking-[0.16em] text-[#173C43] uppercase">
+            L&apos;attività
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-[#14283A] sm:text-4xl">
-            Un punto di riferimento diretto a Ferrara.
+          <h2 className="mt-3 text-3xl font-semibold text-[#202729] sm:text-4xl lg:leading-[1.14]">
+            {BUSINESS.name}, contatto diretto a Ferrara.
           </h2>
 
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-[#252D33]/85">
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[#202729]/80">
             <p>
-              <strong className="font-semibold text-[#14283A]">
-                {BUSINESS.name}
-              </strong>{" "}
-              è l&apos;attività idraulica di{" "}
-              <strong className="font-semibold text-[#14283A]">
+              {BUSINESS.name} è l&apos;attività idraulica di{" "}
+              <strong className="font-semibold text-[#202729]">
                 {BUSINESS.professional}
               </strong>
-              , con sede in {BUSINESS.fullAddress}, dedicata a interventi
-              idraulici e lavori domestici a {BUSINESS.areaServed}.
+              , con sede in {BUSINESS.fullAddress}, attiva per interventi
+              domestici a {BUSINESS.areaServed}.
             </p>
             <p>
-              Quando si presenta una perdita, uno scarico intasato o la
-              necessità di sostituire sanitari, box doccia o boiler, avere un
-              contatto chiaro e diretto rende più semplice spiegare il problema
-              e organizzare l&apos;intervento.
-            </p>
-            <p>
-              Puoi telefonare o scrivere una richiesta descrivendo il guasto o
-              il lavoro da realizzare in casa, per ricevere informazioni e
-              richiedere un preventivo.
+              Chiamando il numero diretto parli subito con chi esegue il lavoro:
+              puoi descrivere il guasto o l&apos;intervento previsto in casa e
+              richiedere informazioni o un preventivo prima di procedere.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex items-start gap-3.5 rounded-xl border border-[#E8ECEF] bg-[#F7F7F4] p-4">
-              <UserCheck
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#D87942]"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-sm font-bold text-[#14283A]">
-                  {BUSINESS.professional}
-                </p>
-                <p className="mt-0.5 text-xs text-[#31536B]">
-                  Professionista di riferimento
-                </p>
-              </div>
+          <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E8ECEB] pt-6 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs font-medium tracking-[0.1em] text-[#202729]/55 uppercase">
+                Professionista
+              </dt>
+              <dd className="mt-1 text-base font-medium text-[#202729]">
+                {BUSINESS.professional}
+              </dd>
             </div>
-
-            <div className="flex items-start gap-3.5 rounded-xl border border-[#E8ECEF] bg-[#F7F7F4] p-4">
-              <MapPin
-                className="mt-0.5 h-5 w-5 shrink-0 text-[#D87942]"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="text-sm font-bold text-[#14283A]">
-                  {BUSINESS.areaServed}
-                </p>
-                <p className="mt-0.5 text-xs text-[#31536B]">
-                  {BUSINESS.streetAddress}
-                </p>
-              </div>
+            <div>
+              <dt className="text-xs font-medium tracking-[0.1em] text-[#202729]/55 uppercase">
+                Zona operativa
+              </dt>
+              <dd className="mt-1 text-base font-medium text-[#202729]">
+                {BUSINESS.areaServed}
+              </dd>
             </div>
-          </div>
+          </dl>
+        </Reveal>
 
-          <div className="mt-7">
-            <a
-              href={BUSINESS.phoneHref}
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-[#14283A] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#31536B]"
-            >
-              <Phone className="h-4 w-4 text-[#D87942]" aria-hidden="true" />
-              <span>Parla direttamente al {BUSINESS.phoneDisplay}</span>
-            </a>
+        <Reveal delay={0.08} className="lg:col-span-6">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E8ECEB] sm:aspect-[5/4]">
+            <Image
+              src="/images/gallery-heating.jpg"
+              alt="Intervento tecnico di regolazione su impianto termoidraulico"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
           </div>
         </Reveal>
       </div>
