@@ -15,7 +15,7 @@ export default function ContattiPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 pt-18 sm:pt-20">
+      <main className="flex-1">
         <section className="border-b border-[#D9DEDA] bg-white py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <p className="text-xs font-medium tracking-[0.18em] text-[#244A48] uppercase">

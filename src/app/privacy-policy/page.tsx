@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F7F3] pt-28 pb-16 sm:pt-32 sm:pb-24">
+      <main className="flex-1 bg-[#F7F7F3] py-16 sm:py-24">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"

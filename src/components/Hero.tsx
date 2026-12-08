@@ -3,59 +3,53 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, MapPin, Phone } from "lucide-react";
+import { ArrowDown, Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/business-data";
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[86svh] w-full items-end overflow-hidden bg-[#202725] lg:max-h-[900px]"
+      className="relative flex min-h-[78svh] w-full items-end overflow-hidden bg-[#202725] sm:min-h-[82svh] lg:max-h-[840px]"
     >
-      {/* Full-width edge-to-edge architectural photograph */}
+      {/* Clean bright full-width architectural photograph */}
       <Image
-        src="/images/editorial-bathroom-design.jpg"
-        alt="Bagno contemporaneo con rubinetteria cromata, lavabo in ceramica e box doccia in vetro (foto illustrativa)"
+        src="/images/gallery-bathroom.webp"
+        alt="Ambiente bagno moderno con box doccia in vetro e sanitari (immagine illustrativa)"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[70%_center] sm:object-center"
+        className="object-cover object-center"
       />
 
-      {/* Directional contrast scrim protecting text over the left and bottom */}
+      {/* Light bottom scrim only for clean readability */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#202725]/88 via-[#202725]/55 to-[#202725]/15"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#202725]/80 via-transparent to-[#202725]/35"
+        className="absolute inset-0 bg-gradient-to-t from-[#202725]/80 via-[#202725]/35 to-[#202725]/10"
       />
 
-      {/* Editorial Hero Composition */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-36 pb-14 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-14 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          <p className="text-xs font-medium tracking-[0.2em] text-[#F7F7F3]/80 uppercase">
-            Ferrara · Interventi idraulici
+          <p className="text-xs font-medium tracking-[0.16em] text-[#F7F7F3]/85 uppercase">
+            {BUSINESS.areaServed} · Idraulica
           </p>
 
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 text-4xl font-medium tracking-tight text-white outline-none sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]"
+            className="mt-4 font-[family-name:var(--font-inter)] text-4xl font-semibold tracking-tight text-white outline-none sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
           >
-            Un problema idraulico? Parliamone.
+            Interventi idraulici a Ferrara.
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#F7F7F3]/90 sm:text-lg">
-            Riparazioni, impianti e lavori per il bagno a {BUSINESS.areaServed}.
-            Contatta direttamente {BUSINESS.professional} per descrivere il tuo
-            intervento.
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#F7F7F3]/90 sm:text-lg">
+            Riparazioni, installazioni e lavori per il bagno. Contatta
+            direttamente {BUSINESS.name} per informazioni e preventivi.
           </p>
 
           <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -64,24 +58,17 @@ export function Hero() {
               className="inline-flex min-h-13 items-center justify-center gap-2.5 bg-[#244A48] px-7 py-3.5 text-base font-medium text-white transition-colors hover:bg-[#1B3937]"
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Chiama {BUSINESS.phoneDisplay}</span>
+              <span>Chiama ora · {BUSINESS.phoneDisplay}</span>
             </a>
 
             <Link
               href="#servizi"
-              className="inline-flex min-h-13 items-center justify-center gap-2 border border-white/35 bg-[#202725]/35 px-7 py-3.5 text-base font-medium text-white transition-colors hover:bg-white/15"
+              className="inline-flex min-h-13 items-center justify-center gap-2 border border-white/40 bg-white/10 px-7 py-3.5 text-base font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20"
             >
-              <span>Esplora i servizi</span>
+              <span>Scopri i servizi</span>
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-
-          <p className="mt-8 inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#F7F7F3]/75">
-            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              Operativo a {BUSINESS.areaServed} · {BUSINESS.streetAddress}
-            </span>
-          </p>
         </motion.div>
       </div>
     </section>
