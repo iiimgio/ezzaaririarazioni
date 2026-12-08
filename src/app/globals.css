@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --blu-notte: #14283A;
+  --blu-acciaio: #31536B;
+  --bianco-caldo: #F7F7F4;
+  --grigio-chiaro: #E8ECEF;
+  --antracite: #252D33;
+  --accento-arancio: #D87942;
+  --accento-arancio-hover: #C26530;
+}
+
+@theme inline {
+  --color-navy: var(--blu-notte);
+  --color-steel: var(--blu-acciaio);
+  --color-warm: var(--bianco-caldo);
+  --color-slate-light: var(--grigio-chiaro);
+  --color-charcoal: var(--antracite);
+  --color-copper: var(--accento-arancio);
+  --color-copper-dark: var(--accento-arancio-hover);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bianco-caldo);
+  color: var(--antracite);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--accento-arancio);
+  outline-offset: 2px;
+}
+
+/* Native form control polish per Modern Web Guidance */
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--blu-notte);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
