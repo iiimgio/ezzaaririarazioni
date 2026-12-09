@@ -16,11 +16,11 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F7F3] py-16 sm:py-24">
+      <main className="flex-1 bg-[#FAFAF8] py-16 sm:py-24">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#244A48] hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#285B63] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Torna alla home</span>
@@ -29,23 +29,23 @@ export default function PrivacyPolicyPage() {
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 text-3xl font-medium text-[#202725] outline-none sm:text-4xl"
+            className="mt-4 text-3xl font-medium text-[#202522] outline-none sm:text-4xl"
           >
             Informativa sulla Privacy
           </h1>
-          <p className="mt-2 text-sm text-[#69716D]">
+          <p className="mt-2 text-sm text-[#707772]">
             Schema informativo predisposto ai sensi dell&apos;art. 13 del
             Regolamento (UE) 2016/679 — Da completare con il titolare prima
             della pubblicazione ufficiale.
           </p>
 
-          <div className="mt-8 border-l-2 border-[#244A48] bg-white p-6 text-sm leading-relaxed text-[#69716D]">
-            <p className="font-medium text-[#202725]">
+          <div className="mt-8 border-l-2 border-[#285B63] bg-white p-6 text-sm leading-relaxed text-[#707772]">
+            <p className="font-medium text-[#202522]">
               Informazioni da verificare prima della messa online
             </p>
             <p className="mt-1.5">
               I campi contrassegnati con{" "}
-              <strong className="text-[#202725]">
+              <strong className="text-[#202522]">
                 [DA CONFERMARE CON IL TITOLARE]
               </strong>{" "}
               vanno completati e approvati dal titolare. In questa anteprima il
@@ -54,27 +54,27 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
 
-          <div className="mt-10 divide-y divide-[#D9DEDA] border-y border-[#D9DEDA] bg-white px-6 text-sm leading-relaxed text-[#69716D] sm:px-8">
+          <div className="mt-10 divide-y divide-[#E2E6E2] border-y border-[#E2E6E2] bg-white px-6 text-sm leading-relaxed text-[#707772] sm:px-8">
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 1. Titolare del trattamento
               </h2>
               <p className="mt-2">
                 Attività indicata:{" "}
-                <strong className="text-[#202725]">{BUSINESS.name}</strong> (
+                <strong className="text-[#202522]">{BUSINESS.name}</strong> (
                 {BUSINESS.professional}), {BUSINESS.fullAddress}.
               </p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5">
                 <li>
                   Ragione sociale completa, forma giuridica, Partita IVA e
                   Codice Fiscale:{" "}
-                  <strong className="text-[#202725]">
+                  <strong className="text-[#202522]">
                     [DA CONFERMARE CON IL TITOLARE]
                   </strong>
                 </li>
                 <li>
                   Recapito email/PEC per richieste privacy:{" "}
-                  <strong className="text-[#202725]">
+                  <strong className="text-[#202522]">
                     [DA CONFERMARE CON IL TITOLARE]
                   </strong>{" "}
                   (email indicata: {BUSINESS.email})
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 2. Dati trattati e finalità
               </h2>
               <p className="mt-2">
@@ -95,20 +95,20 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 3. Fornitori e tempi di conservazione
               </h2>
               <ul className="mt-2 list-disc space-y-1.5 pl-5">
                 <li>
                   Fornitore di hosting, servizio email e sistema di invio
                   modulo:{" "}
-                  <strong className="text-[#202725]">
+                  <strong className="text-[#202522]">
                     [DA CONFERMARE CON IL TITOLARE]
                   </strong>
                 </li>
                 <li>
                   Tempi di conservazione dei dati:{" "}
-                  <strong className="text-[#202725]">
+                  <strong className="text-[#202522]">
                     [DA CONFERMARE CON IL TITOLARE]
                   </strong>
                 </li>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 4. Diritti dell&apos;interessato
               </h2>
               <p className="mt-2">

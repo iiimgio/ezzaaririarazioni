@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -53,14 +53,14 @@ export function GallerySection() {
         <Reveal>
           <div className="grid grid-cols-1 gap-4 pb-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-medium tracking-[0.2em] text-[#244A48] uppercase">
+              <p className="text-[11px] font-medium tracking-[0.08em] text-[#285B63] uppercase">
                 Galleria selettiva
               </p>
-              <h2 className="mt-3 text-3xl font-medium text-[#202725] sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-bold text-[#202522] sm:text-4xl">
                 Ambienti e dettagli.
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#69716D] lg:col-span-5 lg:pl-6">
+            <p className="text-sm leading-relaxed text-[#707772] lg:col-span-5 lg:pl-6">
               Selezione di immagini illustrative di settore, pronta per essere
               sostituita con le fotografie reali dei lavori di Ezzaari
               Riparazioni.
@@ -93,7 +93,7 @@ export function GallerySection() {
           </div>
         </div>
 
-        <p className="mt-5 text-xs text-[#69716D]">
+        <p className="mt-5 text-xs text-[#707772]">
           Seleziona un&apos;immagine per ingrandirla. Fotografie di repertorio
           con licenza aperta (CC0 / CC BY), non attribuite al titolare.
         </p>
@@ -105,7 +105,7 @@ export function GallerySection() {
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="lightbox-title"
         onClose={() => setActivePhoto(null)}
-        className="m-auto w-[min(94vw,1060px)] bg-[#202725] p-0 text-white shadow-2xl"
+        className="m-auto w-[min(94vw,1060px)] bg-[#202522] p-0 text-white shadow-2xl"
       >
         {activePhoto && (
           <div className="flex flex-col">
@@ -113,11 +113,11 @@ export function GallerySection() {
               <div>
                 <h3
                   id="lightbox-title"
-                  className="text-base font-medium text-white"
+                  className="text-base font-semibold text-white"
                 >
                   {activePhoto.title}
                 </h3>
-                <p className="text-xs text-[#F7F7F3]/65">
+                <p className="text-xs text-[#FAFAF8]/65">
                   {activePhoto.license}
                 </p>
               </div>
@@ -141,7 +141,7 @@ export function GallerySection() {
               />
             </div>
 
-            <div className="px-5 py-4 text-sm text-[#F7F7F3]/85">
+            <div className="px-5 py-4 text-sm text-[#FAFAF8]/85">
               {activePhoto.caption}
             </div>
           </div>
@@ -163,7 +163,7 @@ function GalleryTile({
   sizes: string;
 }) {
   return (
-    <figure className={`group relative overflow-hidden bg-[#D9DEDA] ${className}`}>
+    <figure className={`group relative overflow-hidden bg-[#E2E6E2] ${className}`}>
       <button
         type="button"
         onClick={() => onOpen(photo)}
@@ -179,20 +179,20 @@ function GalleryTile({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#202725]/65 via-transparent to-transparent opacity-75 transition-opacity group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-[#202522]/65 via-transparent to-transparent opacity-75 transition-opacity group-hover:opacity-100"
         />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
           <div>
             <p className="text-sm font-medium text-white sm:text-base">
               {photo.title}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#F7F7F3]/75">
+            <p className="mt-0.5 text-[11px] text-[#FAFAF8]/75">
               {photo.license}
             </p>
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#244A48]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#285B63]"
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </span>

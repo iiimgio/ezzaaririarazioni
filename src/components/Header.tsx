@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -22,22 +22,17 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D9DEDA] bg-[#F7F7F3]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-[#E2E6E2] bg-[#FAFAF8]">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
         <Link
           href="/"
           onClick={() => setMenuOpen(false)}
-          className="flex flex-col leading-none"
+          className="text-base font-bold tracking-[-0.02em] text-[#202522] sm:text-lg"
         >
-          <span className="font-[family-name:var(--font-fraunces)] text-lg font-medium tracking-[0.14em] text-[#202725] sm:text-xl">
-            {BUSINESS.brandMain}
-          </span>
-          <span className="mt-1 text-[9px] font-medium tracking-[0.22em] text-[#69716D] uppercase">
-            {BUSINESS.brandSub}
-          </span>
+          {BUSINESS.name}
         </Link>
 
-        <nav aria-label="Principale" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Principale" className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -45,10 +40,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-sm font-medium transition-colors ${
+                className={`text-sm font-semibold transition-colors ${
                   active
-                    ? "text-[#244A48] underline decoration-[#244A48] underline-offset-8"
-                    : "text-[#202725]/70 hover:text-[#244A48]"
+                    ? "text-[#285B63]"
+                    : "text-[#202522]/75 hover:text-[#285B63]"
                 }`}
               >
                 {item.label}
@@ -60,14 +55,14 @@ export function Header() {
         <div className="flex items-center gap-3 sm:gap-5">
           <a
             href={BUSINESS.phoneHref}
-            className="hidden text-sm font-medium tracking-tight text-[#202725]/85 transition-colors hover:text-[#244A48] lg:inline"
+            className="hidden text-sm font-semibold text-[#202522] transition-colors hover:text-[#285B63] lg:inline"
           >
             {BUSINESS.phoneDisplay}
           </a>
 
           <a
             href={BUSINESS.phoneHref}
-            className="inline-flex min-h-9 items-center gap-2 bg-[#244A48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
+            className="inline-flex min-h-10 items-center gap-2 bg-[#285B63] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1F484F]"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Chiama</span>
@@ -79,7 +74,7 @@ export function Header() {
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Chiudi menu" : "Apri menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center text-[#202725] transition-colors hover:bg-[#D9DEDA]/50 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center text-[#202522] transition-colors hover:bg-[#F0F2EF] md:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -93,16 +88,16 @@ export function Header() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#D9DEDA] bg-[#F7F7F3] px-4 pt-3 pb-6 md:hidden"
+          className="border-t border-[#E2E6E2] bg-[#FAFAF8] px-5 pt-3 pb-6 md:hidden"
         >
           <nav
             aria-label="Menu mobile"
-            className="flex flex-col divide-y divide-[#D9DEDA]"
+            className="flex flex-col divide-y divide-[#E2E6E2]"
           >
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-12 items-center text-base font-medium text-[#202725] transition-colors hover:text-[#244A48]"
+              className="flex min-h-12 items-center text-base font-semibold text-[#202522] transition-colors hover:text-[#285B63]"
             >
               Home
             </Link>
@@ -114,10 +109,10 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-12 items-center text-base font-medium transition-colors ${
+                  className={`flex min-h-12 items-center text-base font-semibold transition-colors ${
                     active
-                      ? "text-[#244A48]"
-                      : "text-[#202725] hover:text-[#244A48]"
+                      ? "text-[#285B63]"
+                      : "text-[#202522] hover:text-[#285B63]"
                   }`}
                 >
                   {item.label}
@@ -130,7 +125,7 @@ export function Header() {
             <a
               href={BUSINESS.phoneHref}
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#244A48] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1B3937]"
+              className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#285B63] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1F484F]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>Chiama {BUSINESS.phoneDisplay}</span>

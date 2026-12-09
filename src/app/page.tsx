@@ -1,4 +1,4 @@
-import { AboutSection } from "@/components/AboutSection";
+﻿import { AboutSection } from "@/components/AboutSection";
 import { FinalCtaBand } from "@/components/FinalCtaBand";
 import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";

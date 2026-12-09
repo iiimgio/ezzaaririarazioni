@@ -15,11 +15,11 @@ export default function CookiePolicyPage() {
   return (
     <>
       <Header />
-      <main className="flex-1 bg-[#F7F7F3] py-16 sm:py-24">
+      <main className="flex-1 bg-[#FAFAF8] py-16 sm:py-24">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#244A48] hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#285B63] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Torna alla home</span>
@@ -28,18 +28,18 @@ export default function CookiePolicyPage() {
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 text-3xl font-medium text-[#202725] outline-none sm:text-4xl"
+            className="mt-4 text-3xl font-medium text-[#202522] outline-none sm:text-4xl"
           >
             Cookie Policy
           </h1>
-          <p className="mt-2 text-sm text-[#69716D]">
+          <p className="mt-2 text-sm text-[#707772]">
             Informativa coerente con gli strumenti attualmente presenti in
             questa anteprima.
           </p>
 
-          <div className="mt-10 divide-y divide-[#D9DEDA] border-y border-[#D9DEDA] bg-white px-6 text-sm leading-relaxed text-[#69716D] sm:px-8">
+          <div className="mt-10 divide-y divide-[#E2E6E2] border-y border-[#E2E6E2] bg-white px-6 text-sm leading-relaxed text-[#707772] sm:px-8">
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 1. Cookie e strumenti attivi
               </h2>
               <p className="mt-2">
@@ -52,7 +52,7 @@ export default function CookiePolicyPage() {
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 2. Eventuali integrazioni future
               </h2>
               <p className="mt-2">
@@ -60,7 +60,7 @@ export default function CookiePolicyPage() {
                 servizi che installano cookie non tecnici, questa pagina dovrà
                 essere aggiornata con l&apos;elenco dettagliato e affiancata da
                 un sistema di gestione del consenso conforme alla normativa:{" "}
-                <strong className="text-[#202725]">
+                <strong className="text-[#202522]">
                   [DA CONFERMARE CON IL TITOLARE]
                 </strong>
                 .
@@ -68,7 +68,7 @@ export default function CookiePolicyPage() {
             </section>
 
             <section className="py-7">
-              <h2 className="text-lg font-medium text-[#202725]">
+              <h2 className="text-lg font-bold text-[#202522]">
                 3. Gestione dal browser
               </h2>
               <p className="mt-2">

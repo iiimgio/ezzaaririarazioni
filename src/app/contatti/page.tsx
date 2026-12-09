@@ -16,19 +16,19 @@ export default function ContattiPage() {
     <>
       <Header />
       <main className="flex-1">
-        <section className="border-b border-[#D9DEDA] bg-white py-16 sm:py-22">
+        <section className="border-b border-[#E2E6E2] bg-white py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#244A48] uppercase">
+            <p className="text-xs font-medium tracking-[0.08em] text-[#285B63] uppercase">
               Contatti
             </p>
             <h1
               id="contenuto-principale"
               tabIndex={-1}
-              className="mt-4 max-w-3xl text-4xl font-medium text-[#202725] outline-none sm:text-5xl lg:leading-[1.08]"
+              className="mt-4 max-w-3xl text-4xl font-medium text-[#202522] outline-none sm:text-5xl lg:leading-[1.08]"
             >
               Parla direttamente con {BUSINESS.professional}.
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#69716D] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#707772] sm:text-lg">
               Chiama il {BUSINESS.phoneDisplay} per descrivere il tuo intervento
               a {BUSINESS.areaServed} oppure consulta i recapiti e la mappa qui
               sotto.

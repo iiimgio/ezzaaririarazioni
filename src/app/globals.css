@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #202725;
-  --petrol: #244A48;
-  --petrol-dark: #1B3937;
-  --warm: #F7F7F3;
-  --stone: #D9DEDA;
-  --muted: #69716D;
+  --warm: #FAFAF8;
+  --ink: #202522;
+  --muted: #707772;
+  --petrol: #285B63;
+  --petrol-dark: #1F484F;
+  --surface: #F0F2EF;
+  --stone: #E2E6E2;
   --white: #FFFFFF;
 }
 
@@ -15,15 +16,15 @@
   --color-petrol: var(--petrol);
   --color-petrol-dark: var(--petrol-dark);
   --color-warm: var(--warm);
+  --color-surface: var(--surface);
   --color-stone: var(--stone);
   --color-muted: var(--muted);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -35,21 +36,19 @@ html {
 body {
   background-color: var(--warm);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
-h2 {
-  font-family: var(--font-fraunces), Georgia, serif;
-  letter-spacing: -0.02em;
-}
-
+h2,
 h3,
 h4 {
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 :where(a, button, input, select, textarea):focus-visible {
@@ -69,8 +68,7 @@ input[type="checkbox"] {
 }
 
 dialog::backdrop {
-  background-color: rgba(32, 39, 37, 0.88);
-  backdrop-filter: blur(4px);
+  background-color: rgba(32, 37, 34, 0.86);
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {
