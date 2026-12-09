@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { SITE_URL } from "@/lib/business-data";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileCallBar } from "@/components/MobileCallBar";
@@ -9,6 +10,9 @@ export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
     "Informativa sull'utilizzo dei cookie sul sito di Ezzaari Riparazioni — Ferrara.",
+  alternates: {
+    canonical: `${SITE_URL}/cookie-policy`,
+  },
 };
 
 export default function CookiePolicyPage() {
@@ -16,10 +20,10 @@ export default function CookiePolicyPage() {
     <>
       <Header />
       <main className="flex-1 bg-[#FAFAF7] py-16 sm:py-24">
-        <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <article className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[#183D46] hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#183D46] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Torna alla home</span>
@@ -28,52 +32,37 @@ export default function CookiePolicyPage() {
           <h1
             id="contenuto-principale"
             tabIndex={-1}
-            className="mt-4 text-3xl font-medium text-[#202827] outline-none sm:text-4xl"
+            className="mt-4 text-3xl font-extrabold text-[#202827] outline-none sm:text-4xl"
           >
             Cookie Policy
           </h1>
           <p className="mt-2 text-sm text-[#777F7D]">
-            Informativa coerente con gli strumenti attualmente presenti in
-            questa anteprima.
+            Informazioni sugli strumenti tecnici utilizzati da questo sito.
           </p>
 
-          <div className="mt-10 divide-y divide-[#E3E7E4] border-y border-[#E3E7E4] bg-white px-6 text-sm leading-relaxed text-[#777F7D] sm:px-8">
+          <div className="mt-10 divide-y divide-[#E3E7E4] rounded-xl border border-[#E3E7E4] bg-white px-6 text-sm leading-relaxed text-[#777F7D] sm:px-8">
             <section className="py-7">
               <h2 className="text-lg font-bold text-[#202827]">
-                1. Cookie e strumenti attivi
+                1. Cookie e servizi presenti
               </h2>
               <p className="mt-2">
-                Questa anteprima non utilizza cookie di profilazione, cookie
-                pubblicitari o sistemi di analytics di terze parti. Per
-                visualizzare la zona di Ferrara è integrata una mappa
-                OpenStreetMap; il link alle indicazioni stradali apre Google
-                Maps in una nuova scheda solo su azione esplicita dell&apos;utente.
+                Questo sito non utilizza cookie di profilazione, cookie
+                pubblicitari o sistemi di tracciamento analitico di terze parti.
+                I font tipografici sono inclusi localmente al momento della
+                compilazione senza richieste a server esterni. Nella pagina
+                Contatti è presente una mappa OpenStreetMap e un collegamento
+                esterno verso Google Maps che si apre solo su scelta
+                dell&apos;utente.
               </p>
             </section>
 
             <section className="py-7">
               <h2 className="text-lg font-bold text-[#202827]">
-                2. Eventuali integrazioni future
+                2. Gestione dal browser
               </h2>
               <p className="mt-2">
-                Qualora in fase di pubblicazione definitiva venissero introdotti
-                servizi che installano cookie non tecnici, questa pagina dovrà
-                essere aggiornata con l&apos;elenco dettagliato e affiancata da
-                un sistema di gestione del consenso conforme alla normativa:{" "}
-                <strong className="text-[#202827]">
-                  [DA CONFERMARE CON IL TITOLARE]
-                </strong>
-                .
-              </p>
-            </section>
-
-            <section className="py-7">
-              <h2 className="text-lg font-bold text-[#202827]">
-                3. Gestione dal browser
-              </h2>
-              <p className="mt-2">
-                L&apos;utente può gestire o disabilitare i cookie in qualsiasi
-                momento tramite le impostazioni del proprio browser.
+                È sempre possibile controllare, limitare o eliminare i cookie
+                attraverso le impostazioni del proprio browser.
               </p>
             </section>
           </div>

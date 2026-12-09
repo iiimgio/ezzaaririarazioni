@@ -1,15 +1,26 @@
 import type { MetadataRoute } from "next";
+import { SERVICE_CATEGORIES, SITE_URL } from "@/lib/business-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://ezzaaririarazioni.vercel.app";
   const lastModified = new Date();
 
-  return [
-    { url: `${baseUrl}/`, lastModified, priority: 1.0 },
-    { url: `${baseUrl}/servizi`, lastModified, priority: 0.9 },
-    { url: `${baseUrl}/attivita`, lastModified, priority: 0.8 },
-    { url: `${baseUrl}/contatti`, lastModified, priority: 0.9 },
-    { url: `${baseUrl}/privacy-policy`, lastModified, priority: 0.3 },
-    { url: `${baseUrl}/cookie-policy`, lastModified, priority: 0.3 },
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/`, lastModified, priority: 1.0 },
+    { url: `${SITE_URL}/attivita`, lastModified, priority: 0.8 },
+    { url: `${SITE_URL}/servizi`, lastModified, priority: 0.9 },
+    { url: `${SITE_URL}/lavori`, lastModified, priority: 0.8 },
+    { url: `${SITE_URL}/contatti`, lastModified, priority: 0.9 },
+    { url: `${SITE_URL}/privacy-policy`, lastModified, priority: 0.3 },
+    { url: `${SITE_URL}/cookie-policy`, lastModified, priority: 0.3 },
   ];
+
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICE_CATEGORIES.map(
+    (service) => ({
+      url: `${SITE_URL}/servizi/${service.slug}`,
+      lastModified,
+      priority: 0.85,
+    })
+  );
+
+  return [...staticRoutes, ...serviceRoutes];
 }

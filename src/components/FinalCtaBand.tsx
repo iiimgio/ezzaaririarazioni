@@ -17,11 +17,11 @@ export function FinalCtaBand() {
                 </p>
               </div>
               <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl lg:leading-[1.12]">
-                Hai un lavoro idraulico da fare?
+                Hai un intervento da valutare?
               </h2>
               <p className="mt-4 text-base font-normal leading-[1.6] text-white/85 sm:text-lg">
-                Parla direttamente con {BUSINESS.professional} e descrivi il tuo
-                problema.
+                Descrivi il lavoro di cui hai bisogno e contatta direttamente{" "}
+                {BUSINESS.professional}.
               </p>
             </div>
 
@@ -30,15 +30,18 @@ export function FinalCtaBand() {
                 href={BUSINESS.phoneHref}
                 className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-white px-7 py-3 text-sm font-bold text-[#183D46] transition-colors hover:bg-[#FAFAF7]"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#183D46]" aria-hidden="true" />
-                <span>Chiama {BUSINESS.phoneDisplay}</span>
+                <Phone
+                  className="h-4 w-4 shrink-0 text-[#183D46]"
+                  aria-hidden="true"
+                />
+                <span>Chiama ora</span>
               </a>
 
               <Link
                 href="/contatti"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
-                <span>Pagina contatti</span>
+                <span>Invia una richiesta</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

@@ -12,7 +12,7 @@ export function AboutSection() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#FAFAF7] shadow-[0_10px_28px_rgba(24,61,70,0.06)] sm:aspect-[5/4]">
             <Image
               src="/images/gallery-heating.jpg"
-              alt="Dettaglio di intervento tecnico su impianto domestico (immagine illustrativa)"
+              alt="Dettaglio di controllo tecnico su impianto domestico (immagine illustrativa)"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -29,7 +29,7 @@ export function AboutSection() {
           </div>
 
           <h2 className="mt-3 text-3xl font-bold text-[#202827] sm:text-4xl lg:leading-[1.12]">
-            Un contatto diretto per i tuoi lavori idraulici.
+            Un riferimento diretto per i tuoi lavori idraulici.
           </h2>
 
           <div className="mt-6 space-y-4 text-base font-normal leading-[1.65] text-[#777F7D]">
@@ -37,26 +37,17 @@ export function AboutSection() {
               <strong className="font-semibold text-[#202827]">
                 {BUSINESS.name}
               </strong>{" "}
-              è l&apos;attività idraulica di{" "}
+              è l&apos;attività idraulica seguita direttamente da{" "}
               <strong className="font-semibold text-[#202827]">
                 {BUSINESS.professional}
               </strong>
               , con sede in {BUSINESS.fullAddress}.
             </p>
             <p>
-              Ogni richiesta passa direttamente dal professionista: puoi
-              spiegare il guasto o l&apos;intervento da pianificare a casa,
-              chiarire subito di cosa c&apos;è bisogno e richiedere un
-              preventivo.
-            </p>
-          </div>
-
-          <div className="mt-8 border-t border-[#E3E7E4] pt-6">
-            <p className="text-xs font-semibold tracking-[0.06em] text-[#777F7D] uppercase">
-              Referente
-            </p>
-            <p className="mt-1 text-2xl font-bold text-[#202827]">
-              {BUSINESS.professional}
+              Quando hai una perdita, uno scarico bloccato o un lavoro da
+              organizzare in bagno, puoi descrivere il problema direttamente al
+              professionista, chiedere informazioni e valutare insieme come
+              intervenire.
             </p>
           </div>
 

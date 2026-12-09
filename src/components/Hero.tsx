@@ -8,13 +8,9 @@ import { BUSINESS } from "@/lib/business-data";
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="border-b border-[#E3E7E4] bg-[#FAFAF7]"
-    >
+    <section id="home" className="border-b border-[#E3E7E4] bg-[#FAFAF7]">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column: Text & CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -22,10 +18,7 @@ export function Hero() {
             className="lg:col-span-6"
           >
             <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-px w-6 bg-[#8CAEB1]"
-              />
+              <span aria-hidden="true" className="h-px w-6 bg-[#8CAEB1]" />
               <p className="text-xs font-semibold tracking-[0.08em] text-[#285965] uppercase">
                 Ferrara · Riparazioni idrauliche
               </p>
@@ -36,13 +29,13 @@ export function Hero() {
               tabIndex={-1}
               className="mt-5 text-[2.2rem] font-extrabold leading-[1.09] tracking-[-0.03em] text-[#202827] outline-none sm:text-[2.9rem] lg:text-[3.35rem]"
             >
-              Il tuo impianto idraulico, in buone mani.
+              Interventi idraulici per la tua casa.
             </h1>
 
             <p className="mt-5 max-w-lg text-base font-normal leading-[1.65] text-[#777F7D] sm:text-[17px]">
-              Riparazioni, installazioni e interventi per la casa. Parla
-              direttamente con {BUSINESS.professional} e descrivi il lavoro di
-              cui hai bisogno.
+              Riparazioni, installazioni e lavori per bagno e impianti
+              domestici. Contatta direttamente {BUSINESS.professional} per
+              raccontare la tua necessità.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -55,7 +48,7 @@ export function Hero() {
               </a>
 
               <Link
-                href="#servizi"
+                href="/servizi"
                 className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#202827]/18 bg-white px-7 py-3 text-sm font-semibold text-[#202827] transition-colors hover:border-[#183D46] hover:text-[#183D46]"
               >
                 Scopri i servizi
@@ -67,7 +60,6 @@ export function Hero() {
             </p>
           </motion.div>
 
-          {/* Right Column: Clean Editorial Plumbing Photograph */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

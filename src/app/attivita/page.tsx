@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { BUSINESS } from "@/lib/business-data";
+import { BUSINESS, SITE_URL } from "@/lib/business-data";
 import { FinalCtaBand } from "@/components/FinalCtaBand";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "L'attività — Abdellatif Ezzaari",
   description:
     "Ezzaari Riparazioni: attività idraulica di Abdellatif Ezzaari con sede in Via dell'Indipendenza 37, operativa a Ferrara e dintorni.",
+  alternates: {
+    canonical: `${SITE_URL}/attivita`,
+  },
 };
 
 export default function AttivitaPage() {

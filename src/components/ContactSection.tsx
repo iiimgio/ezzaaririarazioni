@@ -2,21 +2,24 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Phone } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { BUSINESS, SERVICE_CATEGORIES } from "@/lib/business-data";
 import { Reveal } from "@/components/Reveal";
 
 interface FormValues {
   nome: string;
-  telefono: string;
+  recapito: string;
+  localita: string;
   servizio: string;
   messaggio: string;
   privacy: boolean;
+  website: string; // honeypot antispam
 }
 
 interface FormErrors {
   nome?: string;
-  telefono?: string;
+  recapito?: string;
+  localita?: string;
   servizio?: string;
   messaggio?: string;
   privacy?: string;
@@ -24,14 +27,16 @@ interface FormErrors {
 
 const INITIAL_VALUES: FormValues = {
   nome: "",
-  telefono: "",
+  recapito: "",
+  localita: "",
   servizio: "",
   messaggio: "",
   privacy: false,
+  website: "",
 };
 
 function validateField(
-  name: keyof FormValues,
+  name: keyof FormErrors,
   value: string | boolean
 ): string | undefined {
   if (name === "nome") {
@@ -39,18 +44,26 @@ function validateField(
     if (!text) return "Inserisci il tuo nome.";
     if (text.length < 2) return "Inserisci almeno 2 caratteri.";
   }
-  if (name === "telefono") {
+  if (name === "recapito") {
     const text = String(value).trim();
-    if (!text) return "Inserisci un recapito telefonico.";
+    if (!text) return "Inserisci un numero di telefono o un indirizzo email.";
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
     const digits = text.replace(/\D/g, "");
-    if (digits.length < 7) return "Inserisci un numero di telefono valido.";
+    if (!isEmail && digits.length < 7) {
+      return "Inserisci un telefono valido oppure un'email valida.";
+    }
+  }
+  if (name === "localita") {
+    const text = String(value).trim();
+    if (!text) return "Indica la tua località (es. Ferrara o frazione).";
+    if (text.length < 2) return "Inserisci il nome della località.";
   }
   if (name === "servizio") {
-    if (!String(value).trim()) return "Seleziona il servizio richiesto.";
+    if (!String(value).trim()) return "Seleziona il tipo di intervento.";
   }
   if (name === "messaggio") {
     const text = String(value).trim();
-    if (!text) return "Descrivi brevemente il problema.";
+    if (!text) return "Descrivi brevemente il problema o il lavoro.";
     if (text.length < 10) {
       return "Aggiungi qualche dettaglio in più (almeno 10 caratteri).";
     }
@@ -65,20 +78,20 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<
-    Partial<Record<keyof FormValues, boolean>>
+    Partial<Record<keyof FormErrors, boolean>>
   >({});
-  const [validatedPreview, setValidatedPreview] = useState(false);
+  const [prepared, setPrepared] = useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleChange = (field: keyof FormValues, value: string | boolean) => {
     setValues((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
+    if (field !== "website" && errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
     }
   };
 
-  const handleBlur = (field: keyof FormValues) => {
+  const handleBlur = (field: keyof FormErrors) => {
     setTouched((prev) => ({ ...prev, [field]: true }));
     setErrors((prev) => ({
       ...prev,
@@ -89,9 +102,15 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
+    // Antispam honeypot check
+    if (values.website.trim().length > 0) {
+      return;
+    }
+
     const nextErrors: FormErrors = {
       nome: validateField("nome", values.nome),
-      telefono: validateField("telefono", values.telefono),
+      recapito: validateField("recapito", values.recapito),
+      localita: validateField("localita", values.localita),
       servizio: validateField("servizio", values.servizio),
       messaggio: validateField("messaggio", values.messaggio),
       privacy: validateField("privacy", values.privacy),
@@ -99,7 +118,8 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
     setTouched({
       nome: true,
-      telefono: true,
+      recapito: true,
+      localita: true,
       servizio: true,
       messaggio: true,
       privacy: true,
@@ -107,7 +127,14 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
     setErrors(nextErrors);
 
     const firstInvalidKey = (
-      ["nome", "telefono", "servizio", "messaggio", "privacy"] as const
+      [
+        "nome",
+        "recapito",
+        "localita",
+        "servizio",
+        "messaggio",
+        "privacy",
+      ] as const
     ).find((key) => Boolean(nextErrors[key]));
 
     if (firstInvalidKey) {
@@ -118,14 +145,20 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
       return;
     }
 
-    setValidatedPreview(true);
+    setPrepared(true);
   };
+
+  const mailtoUrl = `mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+    `Richiesta informazioni — ${values.servizio} (${values.localita})`
+  )}&body=${encodeURIComponent(
+    `Nome: ${values.nome}\nTelefono / Email: ${values.recapito}\nLocalità: ${values.localita}\nTipo di intervento: ${values.servizio}\n\nDescrizione:\n${values.messaggio}`
+  )}`;
 
   const resetForm = () => {
     setValues(INITIAL_VALUES);
     setErrors({});
     setTouched({});
-    setValidatedPreview(false);
+    setPrepared(false);
   };
 
   return (
@@ -135,17 +168,20 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
         standalone ? "py-14 sm:py-20" : "border-t border-[#E3E7E4] py-20 sm:py-28"
       }`}
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Verified Contacts + Map */}
+          {/* Left: Direct Contacts + Map */}
           <Reveal className="lg:col-span-5">
             {!standalone && (
               <>
-                <p className="text-xs font-medium tracking-[0.08em] text-[#183D46] uppercase">
-                  Contatti e sede
-                </p>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-px w-6 bg-[#8CAEB1]" />
+                  <p className="text-xs font-semibold tracking-[0.08em] text-[#285965] uppercase">
+                    Contatti e sede
+                  </p>
+                </div>
                 <h2 className="mt-3 text-3xl font-bold text-[#202827] sm:text-4xl">
-                  Recapiti e indicazioni.
+                  Recapiti diretti.
                 </h2>
               </>
             )}
@@ -156,22 +192,22 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               } divide-y divide-[#E3E7E4] border-y border-[#E3E7E4]`}
             >
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
+                <dt className="text-xs font-semibold text-[#777F7D]">
                   Attività e referente
                 </dt>
-                <dd className="mt-1 text-base font-medium text-[#202827]">
+                <dd className="mt-1 text-base font-semibold text-[#202827]">
                   {BUSINESS.name} · {BUSINESS.professional}
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
+                <dt className="text-xs font-semibold text-[#777F7D]">
                   Telefono
                 </dt>
                 <dd className="mt-1">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="text-2xl font-medium text-[#183D46] underline-offset-4 hover:underline"
+                    className="text-2xl font-bold text-[#183D46] underline-offset-4 hover:underline"
                   >
                     {BUSINESS.phoneDisplay}
                   </a>
@@ -179,13 +215,11 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-semibold tracking-[0.06em] text-[#777F7D] uppercase">
-                  Email
-                </dt>
+                <dt className="text-xs font-semibold text-[#777F7D]">Email</dt>
                 <dd className="mt-1 break-all">
                   <a
                     href={BUSINESS.emailHref}
-                    className="text-base text-[#202827] underline-offset-4 hover:text-[#183D46] hover:underline"
+                    className="text-base font-medium text-[#202827] underline-offset-4 hover:text-[#183D46] hover:underline"
                   >
                     {BUSINESS.email}
                   </a>
@@ -193,10 +227,10 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
+                <dt className="text-xs font-semibold text-[#777F7D]">
                   Indirizzo e area operativa
                 </dt>
-                <dd className="mt-1 text-base text-[#202827]">
+                <dd className="mt-1 text-base font-medium text-[#202827]">
                   {BUSINESS.fullAddress}
                 </dd>
                 <dd className="mt-0.5 text-sm text-[#777F7D]">
@@ -205,28 +239,37 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </div>
             </dl>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#183D46] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#285965]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#183D46] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#285965]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                <span>Chiama {BUSINESS.phoneDisplay}</span>
+                <span>Chiama ora</span>
               </a>
 
+              <a
+                href={BUSINESS.emailHref}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#202827]/20 bg-white px-5 py-3 text-sm font-semibold text-[#202827] transition-colors hover:border-[#183D46] hover:text-[#183D46]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Scrivi email</span>
+              </a>
+            </div>
+
+            <div className="mt-3">
               <a
                 href={BUSINESS.mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 border border-[#202827]/25 bg-white px-5 py-3 text-sm font-medium text-[#202827] transition-colors hover:border-[#183D46] hover:text-[#183D46]"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-[#E3E7E4] bg-[#F0F2EF] px-5 py-2.5 text-sm font-semibold text-[#202827] transition-colors hover:border-[#183D46] hover:text-[#183D46]"
               >
-                <span>Indicazioni stradali</span>
+                <span>Indicazioni stradali su Google Maps</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
 
-            {/* Clean Ferrara Map Embed (OpenStreetMap — no tracking cookies) */}
-            <div className="mt-8 overflow-hidden border border-[#E3E7E4] bg-white">
+            <div className="mt-7 overflow-hidden rounded-xl border border-[#E3E7E4] bg-white">
               <iframe
                 title="Mappa di Ferrara — zona Via dell'Indipendenza 37"
                 src={BUSINESS.osmEmbedHref}
@@ -236,26 +279,26 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
             </div>
           </Reveal>
 
-          {/* Right: Clean Demo-Safe Request Form */}
+          {/* Right: 5-Field Accessible Request Form */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="border border-[#E3E7E4] bg-white p-6 sm:p-10">
-              <h3
+            <div className="rounded-xl border border-[#E3E7E4] bg-white p-6 sm:p-10">
+              <h2
                 id="titolo-modulo"
-                className="text-2xl font-semibold text-[#202827]"
+                className="text-2xl font-bold text-[#202827]"
               >
                 Modulo di richiesta informazioni
-              </h3>
+              </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#777F7D]">
-                In questa anteprima il modulo non trasmette dati a servizi
-                esterni: verrà attivato solo dopo configurazione e conferma del
-                titolare.
+                Compila i campi per preparare il testo della richiesta da
+                inviare via email a {BUSINESS.email}, oppure chiama direttamente
+                il {BUSINESS.phoneDisplay}.
               </p>
 
               <div aria-live="polite" className="mt-5">
-                {validatedPreview && (
+                {prepared && (
                   <div
                     role="status"
-                    className="border border-[#183D46]/30 bg-[#FAFAF7] p-6"
+                    className="rounded-xl border border-[#183D46]/25 bg-[#FAFAF7] p-6"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2
@@ -263,13 +306,17 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         aria-hidden="true"
                       />
                       <div className="text-sm">
-                        <p className="font-medium text-[#202827]">
-                          Compilazione verificata (invio non attivo in anteprima)
+                        <p className="font-bold text-[#202827]">
+                          Messaggio pronto per l&apos;invio
                         </p>
                         <p className="mt-1.5 leading-relaxed text-[#777F7D]">
-                          Grazie {values.nome}. In questa anteprima nessuna
-                          richiesta viene inviata a server esterni. Per un
-                          contatto reale chiama direttamente il{" "}
+                          Grazie {values.nome}. Clicca qui sotto per aprire la
+                          tua app di posta con il messaggio già compilato verso{" "}
+                          <strong className="text-[#202827]">
+                            {BUSINESS.email}
+                          </strong>{" "}
+                          (se vuoi allegare una fotografia del problema puoi
+                          farlo direttamente nell&apos;email), oppure chiama il{" "}
                           <strong className="text-[#202827]">
                             {BUSINESS.phoneDisplay}
                           </strong>
@@ -277,18 +324,25 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         </p>
                         <div className="mt-5 flex flex-wrap gap-3">
                           <a
-                            href={BUSINESS.phoneHref}
-                            className="inline-flex min-h-11 items-center gap-2 bg-[#183D46] px-4 py-2 text-xs font-medium text-white hover:bg-[#285965]"
+                            href={mailtoUrl}
+                            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#183D46] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#285965]"
                           >
-                            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Mail className="h-4 w-4" aria-hidden="true" />
+                            <span>Apri e invia via email</span>
+                          </a>
+                          <a
+                            href={BUSINESS.phoneHref}
+                            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#183D46] bg-white px-4 py-2.5 text-sm font-semibold text-[#183D46] hover:bg-[#F0F2EF]"
+                          >
+                            <Phone className="h-4 w-4" aria-hidden="true" />
                             <span>Chiama {BUSINESS.phoneDisplay}</span>
                           </a>
                           <button
                             type="button"
                             onClick={resetForm}
-                            className="inline-flex min-h-11 items-center border border-[#E3E7E4] bg-white px-4 py-2 text-xs font-medium text-[#202827] hover:border-[#183D46]"
+                            className="inline-flex min-h-11 items-center px-3 py-2 text-sm font-medium text-[#777F7D] hover:text-[#202827]"
                           >
-                            Compila di nuovo
+                            Modifica
                           </button>
                         </div>
                       </div>
@@ -297,7 +351,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 )}
               </div>
 
-              {!validatedPreview && (
+              {!prepared && (
                 <form
                   ref={formRef}
                   aria-labelledby="titolo-modulo"
@@ -305,11 +359,28 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   onSubmit={handleSubmit}
                   className="mt-6 space-y-5"
                 >
+                  {/* Honeypot antispam hidden from humans & assistive tech */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                  >
+                    <label htmlFor="campo-website">Non compilare</label>
+                    <input
+                      id="campo-website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={values.website}
+                      onChange={(e) => handleChange("website", e.target.value)}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="campo-nome"
-                        className="text-sm font-medium text-[#202827]"
+                        className="text-sm font-semibold text-[#202827]"
                       >
                         Nome <span aria-hidden="true">*</span>
                       </label>
@@ -330,7 +401,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           touched.nome && errors.nome ? "errore-nome" : undefined
                         }
                         placeholder="Il tuo nome"
-                        className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
+                        className="min-h-12 w-full rounded-lg border border-[#E3E7E4] bg-[#FAFAF7] px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                       />
                       {touched.nome && errors.nome && (
                         <p id="errore-nome" className="text-xs text-red-700">
@@ -341,40 +412,123 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
                     <div className="flex flex-col gap-1.5">
                       <label
-                        htmlFor="campo-telefono"
-                        className="text-sm font-medium text-[#202827]"
+                        htmlFor="campo-recapito"
+                        className="text-sm font-semibold text-[#202827]"
                       >
-                        Telefono <span aria-hidden="true">*</span>
+                        Telefono o email <span aria-hidden="true">*</span>
                       </label>
                       <input
-                        id="campo-telefono"
-                        name="telefono"
-                        type="tel"
-                        inputMode="tel"
+                        id="campo-recapito"
+                        name="recapito"
+                        type="text"
                         required
                         autoComplete="tel"
                         enterKeyHint="next"
-                        value={values.telefono}
+                        value={values.recapito}
                         onChange={(e) =>
-                          handleChange("telefono", e.target.value)
+                          handleChange("recapito", e.target.value)
                         }
-                        onBlur={() => handleBlur("telefono")}
+                        onBlur={() => handleBlur("recapito")}
                         aria-invalid={
-                          touched.telefono && Boolean(errors.telefono)
+                          touched.recapito && Boolean(errors.recapito)
                             ? true
                             : undefined
                         }
                         aria-describedby={
-                          touched.telefono && errors.telefono
-                            ? "errore-telefono"
+                          touched.recapito && errors.recapito
+                            ? "errore-recapito"
                             : undefined
                         }
-                        placeholder="Numero di telefono"
-                        className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
+                        placeholder="Es. 333 123 4567"
+                        className="min-h-12 w-full rounded-lg border border-[#E3E7E4] bg-[#FAFAF7] px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                       />
-                      {touched.telefono && errors.telefono && (
-                        <p id="errore-telefono" className="text-xs text-red-700">
-                          {errors.telefono}
+                      {touched.recapito && errors.recapito && (
+                        <p id="errore-recapito" className="text-xs text-red-700">
+                          {errors.recapito}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="campo-localita"
+                        className="text-sm font-semibold text-[#202827]"
+                      >
+                        Località <span aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="campo-localita"
+                        name="localita"
+                        type="text"
+                        required
+                        autoComplete="address-level2"
+                        enterKeyHint="next"
+                        value={values.localita}
+                        onChange={(e) =>
+                          handleChange("localita", e.target.value)
+                        }
+                        onBlur={() => handleBlur("localita")}
+                        aria-invalid={
+                          touched.localita && Boolean(errors.localita)
+                            ? true
+                            : undefined
+                        }
+                        aria-describedby={
+                          touched.localita && errors.localita
+                            ? "errore-localita"
+                            : undefined
+                        }
+                        placeholder="Es. Ferrara, frazione o comune"
+                        className="min-h-12 w-full rounded-lg border border-[#E3E7E4] bg-[#FAFAF7] px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
+                      />
+                      {touched.localita && errors.localita && (
+                        <p id="errore-localita" className="text-xs text-red-700">
+                          {errors.localita}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="campo-servizio"
+                        className="text-sm font-semibold text-[#202827]"
+                      >
+                        Tipo di intervento <span aria-hidden="true">*</span>
+                      </label>
+                      <select
+                        id="campo-servizio"
+                        name="servizio"
+                        required
+                        value={values.servizio}
+                        onChange={(e) =>
+                          handleChange("servizio", e.target.value)
+                        }
+                        onBlur={() => handleBlur("servizio")}
+                        aria-invalid={
+                          touched.servizio && Boolean(errors.servizio)
+                            ? true
+                            : undefined
+                        }
+                        aria-describedby={
+                          touched.servizio && errors.servizio
+                            ? "errore-servizio"
+                            : undefined
+                        }
+                        className="min-h-12 w-full rounded-lg border border-[#E3E7E4] bg-[#FAFAF7] px-3.5 py-2.5 text-[#202827] aria-[invalid=true]:border-red-700"
+                      >
+                        <option value="">Seleziona...</option>
+                        {SERVICE_CATEGORIES.map((service) => (
+                          <option key={service.slug} value={service.title}>
+                            {service.title}
+                          </option>
+                        ))}
+                        <option value="Altra richiesta">Altra richiesta</option>
+                      </select>
+                      {touched.servizio && errors.servizio && (
+                        <p id="errore-servizio" className="text-xs text-red-700">
+                          {errors.servizio}
                         </p>
                       )}
                     </div>
@@ -382,49 +536,8 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
                   <div className="flex flex-col gap-1.5">
                     <label
-                      htmlFor="campo-servizio"
-                      className="text-sm font-medium text-[#202827]"
-                    >
-                      Servizio richiesto <span aria-hidden="true">*</span>
-                    </label>
-                    <select
-                      id="campo-servizio"
-                      name="servizio"
-                      required
-                      value={values.servizio}
-                      onChange={(e) => handleChange("servizio", e.target.value)}
-                      onBlur={() => handleBlur("servizio")}
-                      aria-invalid={
-                        touched.servizio && Boolean(errors.servizio)
-                          ? true
-                          : undefined
-                      }
-                      aria-describedby={
-                        touched.servizio && errors.servizio
-                          ? "errore-servizio"
-                          : undefined
-                      }
-                      className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] aria-[invalid=true]:border-red-700"
-                    >
-                      <option value="">Seleziona un servizio...</option>
-                      {SERVICE_CATEGORIES.map((service) => (
-                        <option key={service.id} value={service.title}>
-                          {service.title}
-                        </option>
-                      ))}
-                      <option value="Altra richiesta">Altra richiesta</option>
-                    </select>
-                    {touched.servizio && errors.servizio && (
-                      <p id="errore-servizio" className="text-xs text-red-700">
-                        {errors.servizio}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-1.5">
-                    <label
                       htmlFor="campo-messaggio"
-                      className="text-sm font-medium text-[#202827]"
+                      className="text-sm font-semibold text-[#202827]"
                     >
                       Descrizione del problema <span aria-hidden="true">*</span>
                     </label>
@@ -448,8 +561,8 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           ? "errore-messaggio"
                           : undefined
                       }
-                      placeholder="Indica brevemente il guasto o il lavoro previsto e la zona di Ferrara."
-                      className="w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-3 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
+                      placeholder="Descrivi brevemente il guasto o il lavoro da realizzare."
+                      className="w-full rounded-lg border border-[#E3E7E4] bg-[#FAFAF7] px-3.5 py-3 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                     />
                     {touched.messaggio && errors.messaggio && (
                       <p id="errore-messaggio" className="text-xs text-red-700">
@@ -480,7 +593,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                             ? "errore-privacy"
                             : undefined
                         }
-                        className="mt-1 h-4 w-4 shrink-0 border-[#E3E7E4]"
+                        className="mt-1 h-4 w-4 shrink-0 rounded border-[#E3E7E4]"
                       />
                       <label
                         htmlFor="campo-privacy"
@@ -489,11 +602,12 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         Ho letto l&apos;
                         <Link
                           href="/privacy-policy"
-                          className="font-medium text-[#183D46] underline underline-offset-2"
+                          className="font-semibold text-[#183D46] underline underline-offset-2"
                         >
                           Informativa Privacy
-                        </Link>
-                        . Nessun dato viene trasmesso in questa anteprima.
+                        </Link>{" "}
+                        e desidero preparare il messaggio email verso{" "}
+                        {BUSINESS.email}.
                       </label>
                     </div>
                     {touched.privacy && errors.privacy && (
@@ -508,9 +622,9 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-12 w-full items-center justify-center bg-[#183D46] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#285965] sm:w-auto"
+                    className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#183D46] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#285965] sm:w-auto"
                   >
-                    Verifica modulo (anteprima)
+                    Prepara richiesta email
                   </button>
                 </form>
               )}

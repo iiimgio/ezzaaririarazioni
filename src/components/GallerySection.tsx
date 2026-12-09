@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Maximize2, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Maximize2, X } from "lucide-react";
 import { GALLERY_PHOTOS, type GalleryPhoto } from "@/lib/business-data";
 import { Reveal } from "@/components/Reveal";
 
@@ -15,9 +16,7 @@ export function GallerySection() {
     if (!dialog) return;
 
     if (activePhoto) {
-      if (!dialog.open) {
-        dialog.showModal();
-      }
+      if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
     }
@@ -36,9 +35,7 @@ export function GallerySection() {
         event.clientY <= rect.top + rect.height &&
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
-      if (!inside) {
-        dialog.close();
-      }
+      if (!inside) dialog.close();
     };
 
     dialog.addEventListener("click", handleClick);
@@ -48,31 +45,43 @@ export function GallerySection() {
   const [mainPhoto, secondaryTop, secondaryBottom] = GALLERY_PHOTOS;
 
   return (
-    <section id="galleria" className="bg-white py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="galleria" className="bg-[#FAFAF7] py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <Reveal>
           <div className="grid grid-cols-1 gap-4 pb-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-medium tracking-[0.08em] text-[#183D46] uppercase">
-                Galleria selettiva
-              </p>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-6 bg-[#8CAEB1]" />
+                <p className="text-xs font-semibold tracking-[0.08em] text-[#285965] uppercase">
+                  Galleria illustrativa
+                </p>
+              </div>
               <h2 className="mt-3 text-3xl font-bold text-[#202827] sm:text-4xl">
-                Ambienti e dettagli.
+                Ambienti bagno, sanitari e impianti.
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#777F7D] lg:col-span-5 lg:pl-6">
-              Una selezione di immagini illustrative dedicate agli ambienti
-              bagno e alla rubinetteria contemporanea.
-            </p>
+
+            <div className="lg:col-span-5 lg:pl-6">
+              <p className="text-sm leading-relaxed text-[#777F7D]">
+                Immagini illustrative di settore dedicate agli ambiti trattati
+                (non rappresentano interventi eseguiti dall&apos;attività).
+              </p>
+              <Link
+                href="/lavori"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#183D46] underline decoration-[#8CAEB1] underline-offset-4 hover:decoration-[#183D46]"
+              >
+                <span>Esplora la galleria completa</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </Reveal>
 
-        {/* Contained Editorial Asymmetric Grid (NOT edge-to-edge full-width) */}
         <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           <GalleryTile
             photo={mainPhoto}
             onOpen={setActivePhoto}
-            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[540px]"
+            className="aspect-[4/3] lg:col-span-7 lg:aspect-auto lg:min-h-[520px]"
             sizes="(max-width: 1024px) 100vw, 56vw"
           />
 
@@ -91,20 +100,14 @@ export function GallerySection() {
             />
           </div>
         </div>
-
-        <p className="mt-5 text-xs text-[#777F7D]">
-          Seleziona un&apos;immagine per ingrandirla. Fotografie di repertorio
-          con licenza aperta (CC0 / CC BY), non attribuite al titolare.
-        </p>
       </div>
 
-      {/* Accessible Native Lightbox Dialog */}
       <dialog
         ref={dialogRef}
         {...({ closedby: "any" } as Record<string, string>)}
         aria-labelledby="lightbox-title"
         onClose={() => setActivePhoto(null)}
-        className="m-auto w-[min(94vw,1060px)] bg-[#202827] p-0 text-white shadow-2xl"
+        className="m-auto w-[min(94vw,1060px)] rounded-xl bg-[#202827] p-0 text-white shadow-2xl"
       >
         {activePhoto && (
           <div className="flex flex-col">
@@ -112,19 +115,19 @@ export function GallerySection() {
               <div>
                 <h3
                   id="lightbox-title"
-                  className="text-base font-semibold text-white"
+                  className="text-base font-bold text-white"
                 >
                   {activePhoto.title}
                 </h3>
                 <p className="text-xs text-[#FAFAF7]/65">
-                  {activePhoto.license}
+                  {activePhoto.category} · {activePhoto.sourceLabel}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Chiudi immagine"
-                className="inline-flex h-10 w-10 items-center justify-center text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -162,7 +165,9 @@ function GalleryTile({
   sizes: string;
 }) {
   return (
-    <figure className={`group relative overflow-hidden bg-[#E3E7E4] ${className}`}>
+    <figure
+      className={`group relative overflow-hidden rounded-xl bg-[#F0F2EF] ${className}`}
+    >
       <button
         type="button"
         onClick={() => onOpen(photo)}
@@ -174,24 +179,24 @@ function GalleryTile({
           alt={photo.imageAlt}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#202827]/65 via-transparent to-transparent opacity-75 transition-opacity group-hover:opacity-100"
+          className="absolute inset-0 bg-gradient-to-t from-[#202827]/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100"
         />
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
           <div>
-            <p className="text-sm font-medium text-white sm:text-base">
+            <p className="text-sm font-bold text-white sm:text-base">
               {photo.title}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#FAFAF7]/75">
-              {photo.license}
+            <p className="mt-0.5 text-[11px] text-[#FAFAF7]/80">
+              {photo.category} · {photo.sourceLabel}
             </p>
           </div>
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-white/15 text-white transition-colors group-hover:bg-[#183D46]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white transition-colors group-hover:bg-[#183D46]"
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
