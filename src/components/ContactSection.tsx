@@ -131,8 +131,8 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   return (
     <section
       id="contatti"
-      className={`bg-[#FAFAF8] ${
-        standalone ? "py-14 sm:py-20" : "border-t border-[#E2E6E2] py-20 sm:py-28"
+      className={`bg-[#FAFAF7] ${
+        standalone ? "py-14 sm:py-20" : "border-t border-[#E3E7E4] py-20 sm:py-28"
       }`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -141,10 +141,10 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
           <Reveal className="lg:col-span-5">
             {!standalone && (
               <>
-                <p className="text-xs font-medium tracking-[0.08em] text-[#285B63] uppercase">
+                <p className="text-xs font-medium tracking-[0.08em] text-[#183D46] uppercase">
                   Contatti e sede
                 </p>
-                <h2 className="mt-3 text-3xl font-bold text-[#202522] sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-bold text-[#202827] sm:text-4xl">
                   Recapiti e indicazioni.
                 </h2>
               </>
@@ -153,25 +153,25 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
             <dl
               className={`${
                 standalone ? "" : "mt-8"
-              } divide-y divide-[#E2E6E2] border-y border-[#E2E6E2]`}
+              } divide-y divide-[#E3E7E4] border-y border-[#E3E7E4]`}
             >
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
+                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
                   Attività e referente
                 </dt>
-                <dd className="mt-1 text-base font-medium text-[#202522]">
+                <dd className="mt-1 text-base font-medium text-[#202827]">
                   {BUSINESS.name} · {BUSINESS.professional}
                 </dd>
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
+                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
                   Telefono
                 </dt>
                 <dd className="mt-1">
                   <a
                     href={BUSINESS.phoneHref}
-                    className="text-2xl font-medium text-[#285B63] underline-offset-4 hover:underline"
+                    className="text-2xl font-medium text-[#183D46] underline-offset-4 hover:underline"
                   >
                     {BUSINESS.phoneDisplay}
                   </a>
@@ -179,13 +179,13 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
-                  Email (da riconfermare)
+                <dt className="text-[11px] font-semibold tracking-[0.06em] text-[#777F7D] uppercase">
+                  Email
                 </dt>
                 <dd className="mt-1 break-all">
                   <a
                     href={BUSINESS.emailHref}
-                    className="text-base text-[#202522] underline-offset-4 hover:text-[#285B63] hover:underline"
+                    className="text-base text-[#202827] underline-offset-4 hover:text-[#183D46] hover:underline"
                   >
                     {BUSINESS.email}
                   </a>
@@ -193,13 +193,13 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </div>
 
               <div className="py-4">
-                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
+                <dt className="text-[11px] font-medium tracking-[0.06em] text-[#777F7D] uppercase">
                   Indirizzo e area operativa
                 </dt>
-                <dd className="mt-1 text-base text-[#202522]">
+                <dd className="mt-1 text-base text-[#202827]">
                   {BUSINESS.fullAddress}
                 </dd>
-                <dd className="mt-0.5 text-sm text-[#707772]">
+                <dd className="mt-0.5 text-sm text-[#777F7D]">
                   {BUSINESS.areaServed}
                 </dd>
               </div>
@@ -208,7 +208,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a
                 href={BUSINESS.phoneHref}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#285B63] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F484F]"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#183D46] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#285965]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Chiama {BUSINESS.phoneDisplay}</span>
@@ -218,7 +218,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 href={BUSINESS.mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 border border-[#202522]/25 bg-white px-5 py-3 text-sm font-medium text-[#202522] transition-colors hover:border-[#285B63] hover:text-[#285B63]"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 border border-[#202827]/25 bg-white px-5 py-3 text-sm font-medium text-[#202827] transition-colors hover:border-[#183D46] hover:text-[#183D46]"
               >
                 <span>Indicazioni stradali</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
             </div>
 
             {/* Clean Ferrara Map Embed (OpenStreetMap — no tracking cookies) */}
-            <div className="mt-8 overflow-hidden border border-[#E2E6E2] bg-white">
+            <div className="mt-8 overflow-hidden border border-[#E3E7E4] bg-white">
               <iframe
                 title="Mappa di Ferrara — zona Via dell'Indipendenza 37"
                 src={BUSINESS.osmEmbedHref}
@@ -238,14 +238,14 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
           {/* Right: Clean Demo-Safe Request Form */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <div className="border border-[#E2E6E2] bg-white p-6 sm:p-10">
+            <div className="border border-[#E3E7E4] bg-white p-6 sm:p-10">
               <h3
                 id="titolo-modulo"
-                className="text-2xl font-semibold text-[#202522]"
+                className="text-2xl font-semibold text-[#202827]"
               >
                 Modulo di richiesta informazioni
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#707772]">
+              <p className="mt-2 text-sm leading-relaxed text-[#777F7D]">
                 In questa anteprima il modulo non trasmette dati a servizi
                 esterni: verrà attivato solo dopo configurazione e conferma del
                 titolare.
@@ -255,22 +255,22 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 {validatedPreview && (
                   <div
                     role="status"
-                    className="border border-[#285B63]/30 bg-[#FAFAF8] p-6"
+                    className="border border-[#183D46]/30 bg-[#FAFAF7] p-6"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[#285B63]"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[#183D46]"
                         aria-hidden="true"
                       />
                       <div className="text-sm">
-                        <p className="font-medium text-[#202522]">
+                        <p className="font-medium text-[#202827]">
                           Compilazione verificata (invio non attivo in anteprima)
                         </p>
-                        <p className="mt-1.5 leading-relaxed text-[#707772]">
+                        <p className="mt-1.5 leading-relaxed text-[#777F7D]">
                           Grazie {values.nome}. In questa anteprima nessuna
                           richiesta viene inviata a server esterni. Per un
                           contatto reale chiama direttamente il{" "}
-                          <strong className="text-[#202522]">
+                          <strong className="text-[#202827]">
                             {BUSINESS.phoneDisplay}
                           </strong>
                           .
@@ -278,7 +278,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                         <div className="mt-5 flex flex-wrap gap-3">
                           <a
                             href={BUSINESS.phoneHref}
-                            className="inline-flex min-h-11 items-center gap-2 bg-[#285B63] px-4 py-2 text-xs font-medium text-white hover:bg-[#1F484F]"
+                            className="inline-flex min-h-11 items-center gap-2 bg-[#183D46] px-4 py-2 text-xs font-medium text-white hover:bg-[#285965]"
                           >
                             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Chiama {BUSINESS.phoneDisplay}</span>
@@ -286,7 +286,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           <button
                             type="button"
                             onClick={resetForm}
-                            className="inline-flex min-h-11 items-center border border-[#E2E6E2] bg-white px-4 py-2 text-xs font-medium text-[#202522] hover:border-[#285B63]"
+                            className="inline-flex min-h-11 items-center border border-[#E3E7E4] bg-white px-4 py-2 text-xs font-medium text-[#202827] hover:border-[#183D46]"
                           >
                             Compila di nuovo
                           </button>
@@ -309,7 +309,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="campo-nome"
-                        className="text-sm font-medium text-[#202522]"
+                        className="text-sm font-medium text-[#202827]"
                       >
                         Nome <span aria-hidden="true">*</span>
                       </label>
@@ -330,7 +330,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           touched.nome && errors.nome ? "errore-nome" : undefined
                         }
                         placeholder="Il tuo nome"
-                        className="min-h-12 w-full border border-[#E2E6E2] bg-[#FAFAF8]/50 px-3.5 py-2.5 text-[#202522] placeholder:text-[#707772]/60 aria-[invalid=true]:border-red-700"
+                        className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                       />
                       {touched.nome && errors.nome && (
                         <p id="errore-nome" className="text-xs text-red-700">
@@ -342,7 +342,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                     <div className="flex flex-col gap-1.5">
                       <label
                         htmlFor="campo-telefono"
-                        className="text-sm font-medium text-[#202522]"
+                        className="text-sm font-medium text-[#202827]"
                       >
                         Telefono <span aria-hidden="true">*</span>
                       </label>
@@ -370,7 +370,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                             : undefined
                         }
                         placeholder="Numero di telefono"
-                        className="min-h-12 w-full border border-[#E2E6E2] bg-[#FAFAF8]/50 px-3.5 py-2.5 text-[#202522] placeholder:text-[#707772]/60 aria-[invalid=true]:border-red-700"
+                        className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                       />
                       {touched.telefono && errors.telefono && (
                         <p id="errore-telefono" className="text-xs text-red-700">
@@ -383,7 +383,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="campo-servizio"
-                      className="text-sm font-medium text-[#202522]"
+                      className="text-sm font-medium text-[#202827]"
                     >
                       Servizio richiesto <span aria-hidden="true">*</span>
                     </label>
@@ -404,7 +404,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           ? "errore-servizio"
                           : undefined
                       }
-                      className="min-h-12 w-full border border-[#E2E6E2] bg-[#FAFAF8]/50 px-3.5 py-2.5 text-[#202522] aria-[invalid=true]:border-red-700"
+                      className="min-h-12 w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-2.5 text-[#202827] aria-[invalid=true]:border-red-700"
                     >
                       <option value="">Seleziona un servizio...</option>
                       {SERVICE_CATEGORIES.map((service) => (
@@ -424,7 +424,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="campo-messaggio"
-                      className="text-sm font-medium text-[#202522]"
+                      className="text-sm font-medium text-[#202827]"
                     >
                       Descrizione del problema <span aria-hidden="true">*</span>
                     </label>
@@ -449,7 +449,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                           : undefined
                       }
                       placeholder="Indica brevemente il guasto o il lavoro previsto e la zona di Ferrara."
-                      className="w-full border border-[#E2E6E2] bg-[#FAFAF8]/50 px-3.5 py-3 text-[#202522] placeholder:text-[#707772]/60 aria-[invalid=true]:border-red-700"
+                      className="w-full border border-[#E3E7E4] bg-[#FAFAF7]/50 px-3.5 py-3 text-[#202827] placeholder:text-[#777F7D]/60 aria-[invalid=true]:border-red-700"
                     />
                     {touched.messaggio && errors.messaggio && (
                       <p id="errore-messaggio" className="text-xs text-red-700">
@@ -480,16 +480,16 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                             ? "errore-privacy"
                             : undefined
                         }
-                        className="mt-1 h-4 w-4 shrink-0 border-[#E2E6E2]"
+                        className="mt-1 h-4 w-4 shrink-0 border-[#E3E7E4]"
                       />
                       <label
                         htmlFor="campo-privacy"
-                        className="text-xs leading-relaxed text-[#707772]"
+                        className="text-xs leading-relaxed text-[#777F7D]"
                       >
                         Ho letto l&apos;
                         <Link
                           href="/privacy-policy"
-                          className="font-medium text-[#285B63] underline underline-offset-2"
+                          className="font-medium text-[#183D46] underline underline-offset-2"
                         >
                           Informativa Privacy
                         </Link>
@@ -508,7 +508,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-12 w-full items-center justify-center bg-[#285B63] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F484F] sm:w-auto"
+                    className="inline-flex min-h-12 w-full items-center justify-center bg-[#183D46] px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-[#285965] sm:w-auto"
                   >
                     Verifica modulo (anteprima)
                   </button>

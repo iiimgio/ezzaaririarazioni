@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --warm: #FAFAF8;
-  --ink: #202522;
-  --muted: #707772;
-  --petrol: #285B63;
-  --petrol-dark: #1F484F;
+  --petrol-deep: #183D46;
+  --petrol-mid: #285965;
+  --mist-blue: #8CAEB1;
+  --warm: #FAFAF7;
   --surface: #F0F2EF;
-  --stone: #E2E6E2;
+  --stone-text: #777F7D;
+  --ink: #202827;
+  --line: #E3E7E4;
   --white: #FFFFFF;
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-petrol: var(--petrol);
-  --color-petrol-dark: var(--petrol-dark);
+  --color-petrol: var(--petrol-deep);
+  --color-petrol-mid: var(--petrol-mid);
+  --color-mist: var(--mist-blue);
   --color-warm: var(--warm);
   --color-surface: var(--surface);
-  --color-stone: var(--stone);
-  --color-muted: var(--muted);
+  --color-muted: var(--stone-text);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
   --font-sans: var(--font-manrope);
 }
 
@@ -52,7 +54,7 @@ h4 {
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--petrol);
+  outline: 2px solid var(--petrol-deep);
   outline-offset: 2px;
 }
 
@@ -64,11 +66,11 @@ textarea {
 }
 
 input[type="checkbox"] {
-  accent-color: var(--petrol);
+  accent-color: var(--petrol-deep);
 }
 
 dialog::backdrop {
-  background-color: rgba(32, 37, 34, 0.86);
+  background-color: rgba(32, 40, 39, 0.86);
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {

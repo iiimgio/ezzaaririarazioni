@@ -5,7 +5,7 @@ export function ImmersiveBand() {
   return (
     <section
       aria-label="Dettaglio installazioni"
-      className="relative flex min-h-[54svh] w-full items-center overflow-hidden bg-[#202522] lg:min-h-[60svh] lg:max-h-[640px]"
+      className="relative flex min-h-[54svh] w-full items-center overflow-hidden bg-[#202827] lg:min-h-[60svh] lg:max-h-[640px]"
     >
       <Image
         src="/images/faucet-editorial.jpg"
@@ -16,7 +16,7 @@ export function ImmersiveBand() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#202522]/58"
+        className="absolute inset-0 bg-[#202827]/58"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
@@ -25,7 +25,7 @@ export function ImmersiveBand() {
             <h2 className="text-3xl font-bold text-white sm:text-5xl lg:leading-[1.08]">
               Ogni dettaglio conta.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#FAFAF8]/90 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#FAFAF7]/90 sm:text-lg">
               Installazioni, riparazioni e interventi per gli ambienti della
               casa.
             </p>

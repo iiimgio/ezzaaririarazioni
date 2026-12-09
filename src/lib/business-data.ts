@@ -5,7 +5,6 @@ export interface ServiceCategory {
   shortDescription: string;
   extendedDescription: string;
   details: string[];
-  note?: string;
   imageSrc?: string;
   imageAlt?: string;
 }
@@ -42,8 +41,9 @@ export const BUSINESS = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "L'attività", href: "/attivita" },
   { label: "Servizi", href: "/servizi" },
-  { label: "Attività", href: "/attivita" },
   { label: "Contatti", href: "/contatti" },
 ] as const;
 
@@ -123,7 +123,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "Impianti idraulici domestici",
       "Realizzazione di nuove linee idrauliche",
     ],
-    note: "Eventuali interventi su condizionatori presenti nella versione precedente sono da confermare con il titolare.",
   },
   {
     id: "ristrutturazione-bagno",
@@ -174,7 +173,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imageSrc: "/images/editorial-bathroom-design.jpg",
     imageAlt:
       "Bagno moderno in pietra con rubinetto cromato e lavabo in ceramica bianca (foto illustrativa di settore)",
-    license: "Immagine illustrativa di settore (CC BY)",
+    license: "Immagine illustrativa di settore",
   },
   {
     id: "sanitari-miscelatore",
@@ -184,7 +183,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imageSrc: "/images/gallery-sanitari.jpg",
     imageAlt:
       "Miscelatore moderno in acciaio spazzolato con acqua corrente su lavabo bianco (foto illustrativa di settore)",
-    license: "Immagine illustrativa di settore (CC0)",
+    license: "Immagine illustrativa di settore",
   },
   {
     id: "ristrutturazione-spazio-bagno",
@@ -194,6 +193,6 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     imageSrc: "/images/gallery-shower.jpg",
     imageAlt:
       "Bagno ristrutturato con lavabo rettangolare, rubinetteria a parete e sanitari (foto illustrativa di settore)",
-    license: "Immagine illustrativa di settore (CC BY)",
+    license: "Immagine illustrativa di settore",
   },
 ];

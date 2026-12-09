@@ -12,7 +12,7 @@ const manrope = Manrope({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#202522",
+  themeColor: "#202827",
   width: "device-width",
   initialScale: 1,
 };
@@ -65,10 +65,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it" className={`${manrope.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#FAFAF8] text-[#202522] font-sans">
+      <body className="min-h-full flex flex-col bg-[#FAFAF7] text-[#202827] font-sans">
         <a
           href="#contenuto-principale"
-          className="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#285B63] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+          className="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#183D46] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
         >
           Vai al contenuto principale
         </a>

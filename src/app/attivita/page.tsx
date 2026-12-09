@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { BUSINESS } from "@/lib/business-data";
@@ -19,20 +20,22 @@ export default function AttivitaPage() {
     <>
       <Header />
       <main className="flex-1">
-        {/* Intro */}
-        <section className="border-b border-[#E2E6E2] bg-[#FAFAF8] py-16 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-medium tracking-[0.08em] text-[#285B63] uppercase">
-              L&apos;attività
-            </p>
+        <section className="border-b border-[#E3E7E4] bg-[#FAFAF7] py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-6 bg-[#8CAEB1]" />
+              <p className="text-xs font-semibold tracking-[0.08em] text-[#285965] uppercase">
+                L&apos;attività
+              </p>
+            </div>
             <h1
               id="contenuto-principale"
               tabIndex={-1}
-              className="mt-4 max-w-3xl text-4xl font-medium text-[#202522] outline-none sm:text-5xl lg:leading-[1.08]"
+              className="mt-4 max-w-3xl text-3xl font-extrabold text-[#202827] outline-none sm:text-5xl lg:leading-[1.08]"
             >
               {BUSINESS.name}, un referente diretto a Ferrara.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#707772] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base font-normal leading-[1.65] text-[#777F7D] sm:text-lg">
               Attività dedicata a riparazioni idrauliche, impianti domestici e
               lavori per il bagno a {BUSINESS.areaServed}, seguita direttamente
               da {BUSINESS.professional}.
@@ -40,36 +43,29 @@ export default function AttivitaPage() {
           </div>
         </section>
 
-        {/* Owner & Authentic Photo Space */}
         <section className="bg-white py-20 sm:py-28">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8">
             <Reveal className="lg:col-span-6">
-              <div className="flex aspect-[4/3] w-full flex-col justify-between border border-[#E2E6E2] bg-[#FAFAF8] p-8 sm:p-12">
-                <span className="text-xs font-medium tracking-[0.08em] text-[#285B63] uppercase">
-                  Spazio fotografico autentico
-                </span>
-                <div className="max-w-sm">
-                  <p className="text-2xl font-medium text-[#202522]">
-                    Fotografia reale di {BUSINESS.professional}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#707772]">
-                    Spazio riservato a un ritratto autentico del titolare o a
-                    uno scatto reale durante un intervento, da inserire solo con
-                    materiale fornito e autorizzato.
-                  </p>
-                </div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F0F2EF] shadow-[0_10px_28px_rgba(24,61,70,0.06)]">
+                <Image
+                  src="/images/gallery-heating.jpg"
+                  alt="Intervento tecnico su impianto idraulico domestico (immagine illustrativa)"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <h2 className="text-3xl font-bold text-[#202522] sm:text-4xl">
+              <h2 className="text-3xl font-bold text-[#202827] sm:text-4xl">
                 Chiarezza fin dalla prima telefonata.
               </h2>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-[#707772]">
+              <div className="mt-6 space-y-4 text-base font-normal leading-[1.65] text-[#777F7D]">
                 <p>
-                  Con sede indicata in{" "}
-                  <strong className="font-medium text-[#202522]">
+                  Con sede in{" "}
+                  <strong className="font-semibold text-[#202827]">
                     {BUSINESS.fullAddress}
                   </strong>
                   , {BUSINESS.name} interviene su abitazioni a{" "}
@@ -79,26 +75,25 @@ export default function AttivitaPage() {
                 </p>
                 <p>
                   Parlare direttamente con il professionista consente di
-                  descrivere con precisione il problema, verificare la fattibilità
-                  dell&apos;intervento e richiedere un preventivo prima di
-                  decidere.
+                  descrivere con precisione il problema, valutare l&apos;intervento
+                  e richiedere un preventivo prima di decidere.
                 </p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E2E6E2] pt-6 sm:grid-cols-2">
+              <dl className="mt-8 grid grid-cols-1 gap-6 border-t border-[#E3E7E4] pt-6 sm:grid-cols-2">
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
+                  <dt className="text-xs font-semibold text-[#777F7D]">
                     Referente
                   </dt>
-                  <dd className="mt-1 text-base font-medium text-[#202522]">
+                  <dd className="mt-1 text-base font-semibold text-[#202827]">
                     {BUSINESS.professional}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] font-medium tracking-[0.06em] text-[#707772] uppercase">
+                  <dt className="text-xs font-semibold text-[#777F7D]">
                     Sede e zona
                   </dt>
-                  <dd className="mt-1 text-base font-medium text-[#202522]">
+                  <dd className="mt-1 text-base font-semibold text-[#202827]">
                     {BUSINESS.fullAddress}
                   </dd>
                 </div>
@@ -107,14 +102,14 @@ export default function AttivitaPage() {
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <a
                   href={BUSINESS.phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 bg-[#285B63] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1F484F]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#183D46] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#285965]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Chiama {BUSINESS.phoneDisplay}</span>
                 </a>
                 <Link
                   href="/servizi"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[#202522] underline decoration-[#E2E6E2] underline-offset-4 hover:text-[#285B63]"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#202827] underline decoration-[#8CAEB1] underline-offset-4 hover:text-[#183D46]"
                 >
                   <span>Esplora i servizi</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

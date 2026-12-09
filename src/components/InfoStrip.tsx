@@ -8,19 +8,19 @@
   return (
     <section
       aria-label="Informazioni principali"
-      className="border-b border-[#E2E6E2] bg-white"
+      className="border-b border-[#E3E7E4] bg-white"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 divide-y divide-[#E2E6E2] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-[#E3E7E4] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {items.map((item) => (
             <div
               key={item.value}
               className="flex flex-col py-5 sm:px-6 sm:py-6 first:sm:pl-0 last:sm:pr-0"
             >
-              <span className="text-xs font-medium text-[#707772]">
+              <span className="text-xs font-medium text-[#777F7D]">
                 {item.label}
               </span>
-              <span className="mt-1 text-base font-semibold text-[#202522]">
+              <span className="mt-1 text-base font-semibold text-[#202827]">
                 {item.value}
               </span>
             </div>
